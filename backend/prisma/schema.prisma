@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PropertyType {
+  APARTMENT
+  VILLA
+  INDEPENDENT_HOUSE
+  PLOT
+  COMMERCIAL
+}
+
+enum FurnishingStatus {
+  UNFURNISHED
+  SEMI_FURNISHED
+  FULLY_FURNISHED
+}
+
+enum PropertyStatus {
+  ACTIVE
+  SOLD
+  RENTED
+  INACTIVE
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  phone        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  properties    Property[]
+  inquiries     Inquiry[]
+  refreshTokens RefreshToken[]
+
+  @@map("users")
+}
+
+model Property {
+  id                String           @id @default(cuid())
+  userId            String
+  title             String
+  description       String           @db.Text
+  city              String
+  locality          String
+  address           String
+  price             Decimal          @db.Decimal(12, 2)
+  propertyType      PropertyType
+  bedrooms          Int
+  bathrooms         Int
+  area              Int
+  furnishingStatus  FurnishingStatus
+  status            PropertyStatus   @default(ACTIVE)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  owner  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  images PropertyImage[]
+  inquiries Inquiry[]
+
+  @@index([userId])
+  @@index([city, propertyType, price])
+  @@index([createdAt])
+  @@map("properties")
+}
+
+model PropertyImage {
+  id         String   @id @default(cuid())
+  propertyId String
+  url        String
+  publicId   String
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId])
+  @@map("property_images")
+}
+
+model Inquiry {
+  id         String   @id @default(cuid())
+  propertyId String
+  senderId   String
+  message    String   @db.Text
+  createdAt  DateTime @default(now())
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  sender   User     @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@unique([propertyId, senderId])
+  @@index([propertyId])
+  @@index([senderId])
+  @@map("inquiries")
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  revoked   Boolean  @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}

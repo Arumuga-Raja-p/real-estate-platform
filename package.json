@@ -1,0 +1,16 @@
+{
+  "name": "real-estate-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Real Estate Listing Platform - Full Stack Technical Assignment",
+  "scripts": {
+    "dev:frontend": "pnpm --filter frontend dev",
+    "dev:backend": "pnpm --filter backend dev",
+    "build:frontend": "pnpm --filter frontend build",
+    "build:backend": "pnpm --filter backend build"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.8",
+    "@neon/env": "^2.1.11"
+  }
+}
