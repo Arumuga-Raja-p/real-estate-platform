@@ -2,7 +2,7 @@ import { PropertyGrid } from "@/components/property/PropertyGrid";
 import { SearchResultsHeader } from "@/components/search/SearchResultsHeader";
 import { ActiveFilterTags } from "@/components/search/ActiveFilterTags";
 import { Pagination } from "@/components/search/Pagination";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { EmptyState } from "@/components/ui/legacy/EmptyState";
 import { listProperties } from "@/services/propertyService";
 import type { PropertyFilters as PropertyFiltersType } from "@/types/search";
 

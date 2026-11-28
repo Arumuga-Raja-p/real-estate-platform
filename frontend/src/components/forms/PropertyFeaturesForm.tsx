@@ -1,6 +1,9 @@
 import { useFormContext } from "react-hook-form";
+import { Building2 } from "lucide-react";
 import { FormField } from "@/components/auth/FormField";
-import { Select } from "@/components/ui/Select";
+import { FormSection } from "@/components/forms/FormSection";
+import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/legacy/Select";
 import { FURNISHING_OPTIONS, PROPERTY_TYPE_OPTIONS } from "@/constants/property";
 import type { PropertyFormInput } from "@/lib/validation/property";
 
@@ -11,14 +14,10 @@ export function PropertyFeaturesForm() {
   } = useFormContext<PropertyFormInput>();
 
   return (
-    <fieldset className="flex flex-col gap-5">
-      <legend className="mb-1 text-sm font-semibold text-foreground">Features</legend>
-
+    <FormSection icon={Building2} title="Features">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="propertyType" className="text-sm font-medium text-foreground">
-            Property type
-          </label>
+          <Label htmlFor="propertyType">Property type</Label>
           <Select
             id="propertyType"
             options={PROPERTY_TYPE_OPTIONS}
@@ -33,9 +32,7 @@ export function PropertyFeaturesForm() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="furnishingStatus" className="text-sm font-medium text-foreground">
-            Furnishing
-          </label>
+          <Label htmlFor="furnishingStatus">Furnishing</Label>
           <Select
             id="furnishingStatus"
             options={FURNISHING_OPTIONS}
@@ -73,6 +70,6 @@ export function PropertyFeaturesForm() {
           {...register("area")}
         />
       </div>
-    </fieldset>
+    </FormSection>
   );
 }

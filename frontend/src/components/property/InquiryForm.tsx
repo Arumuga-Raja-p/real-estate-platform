@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Textarea } from "@/components/ui/Textarea";
-import { Button } from "@/components/ui/Button";
+import { Loader2 } from "lucide-react";
+import { Textarea } from "@/components/ui/legacy/Textarea";
+import { Button } from "@/components/ui/button";
 import { createInquiry } from "@/services/inquiryService";
 import { ApiError } from "@/lib/apiClient";
 
@@ -37,7 +38,7 @@ export function InquiryForm({
 
   if (sent) {
     return (
-      <p className="rounded bg-success/10 px-3 py-2 text-sm text-success">
+      <p className="rounded-lg bg-success/10 px-3 py-2 text-sm text-success">
         Your inquiry has been sent to the owner.
       </p>
     );
@@ -55,7 +56,8 @@ export function InquiryForm({
         required
       />
       {error && <p className="text-sm text-error">{error}</p>}
-      <Button type="submit" disabled={isSubmitting}>
+      <Button type="submit" disabled={isSubmitting} className="bg-emerald text-white hover:bg-emerald-hover">
+        {isSubmitting && <Loader2 className="size-4 animate-spin" />}
         {isSubmitting ? "Sending..." : "Contact owner"}
       </Button>
     </form>

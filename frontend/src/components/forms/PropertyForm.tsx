@@ -1,11 +1,13 @@
 "use client";
 
+import { ImagePlus } from "lucide-react";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BasicDetailsForm } from "@/components/forms/BasicDetailsForm";
 import { LocationForm } from "@/components/forms/LocationForm";
 import { PricingForm } from "@/components/forms/PricingForm";
 import { PropertyFeaturesForm } from "@/components/forms/PropertyFeaturesForm";
+import { FormSection } from "@/components/forms/FormSection";
 import { ImageUpload } from "@/components/forms/ImageUpload";
 import { FormActions } from "@/components/forms/FormActions";
 import {
@@ -49,7 +51,7 @@ export function PropertyForm({
         className="flex flex-col gap-8"
       >
         {serverError && (
-          <p role="alert" className="rounded bg-error/10 px-3 py-2 text-sm text-error">
+          <p role="alert" className="rounded-lg bg-error/10 px-3 py-2 text-sm text-error">
             {serverError}
           </p>
         )}
@@ -58,15 +60,14 @@ export function PropertyForm({
         <PricingForm />
         <PropertyFeaturesForm />
 
-        <fieldset className="flex flex-col gap-3">
-          <legend className="mb-1 text-sm font-semibold text-foreground">Photos</legend>
+        <FormSection icon={ImagePlus} title="Photos">
           <ImageUpload
             images={images}
             onAdd={onAddImage}
             onRemove={onRemoveImage}
             accessToken={accessToken}
           />
-        </fieldset>
+        </FormSection>
 
         <FormActions
           submitLabel={submitLabel}

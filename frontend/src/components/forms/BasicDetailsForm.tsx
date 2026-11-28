@@ -1,6 +1,9 @@
 import { useFormContext } from "react-hook-form";
+import { FileText } from "lucide-react";
 import { FormField } from "@/components/auth/FormField";
-import { Textarea } from "@/components/ui/Textarea";
+import { FormSection } from "@/components/forms/FormSection";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/legacy/Textarea";
 import type { PropertyFormInput } from "@/lib/validation/property";
 
 export function BasicDetailsForm() {
@@ -10,9 +13,7 @@ export function BasicDetailsForm() {
   } = useFormContext<PropertyFormInput>();
 
   return (
-    <fieldset className="flex flex-col gap-5">
-      <legend className="mb-1 text-sm font-semibold text-foreground">Basic details</legend>
-
+    <FormSection icon={FileText} title="Basic details">
       <FormField
         label="Title"
         placeholder="e.g. Spacious 3BHK Villa in Adyar"
@@ -21,9 +22,7 @@ export function BasicDetailsForm() {
       />
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="description" className="text-sm font-medium text-foreground">
-          Description
-        </label>
+        <Label htmlFor="description">Description</Label>
         <Textarea
           id="description"
           placeholder="Describe the property, nearby landmarks, and what makes it stand out"
@@ -34,6 +33,6 @@ export function BasicDetailsForm() {
           <p className="text-sm text-error">{errors.description.message}</p>
         )}
       </div>
-    </fieldset>
+    </FormSection>
   );
 }

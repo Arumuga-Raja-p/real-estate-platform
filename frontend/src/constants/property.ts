@@ -1,4 +1,4 @@
-import type { SelectOption } from "@/components/ui/Select";
+import type { SelectOption } from "@/components/ui/legacy/Select";
 
 export const PROPERTY_TYPE_OPTIONS: SelectOption[] = [
   { value: "APARTMENT", label: "Apartment" },

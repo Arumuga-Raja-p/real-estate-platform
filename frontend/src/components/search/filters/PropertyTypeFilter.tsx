@@ -1,4 +1,4 @@
-import { Select } from "@/components/ui/Select";
+import { Select } from "@/components/ui/legacy/Select";
 import { PROPERTY_TYPE_OPTIONS } from "@/constants/property";
 import type { PropertyType } from "@/types/property";
 

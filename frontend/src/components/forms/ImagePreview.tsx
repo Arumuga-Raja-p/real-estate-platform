@@ -10,10 +10,10 @@ export function ImagePreview({
   isUploading?: boolean;
 }) {
   return (
-    <div className="relative h-24 w-24 overflow-hidden rounded border border-border">
+    <div className="relative h-24 w-24 overflow-hidden rounded-xl border border-border">
       {isUploading ? (
         <div className="flex h-full w-full items-center justify-center bg-background-subtle">
-          <Loader2 size={20} className="animate-spin text-foreground-muted" />
+          <Loader2 size={20} className="animate-spin text-emerald" />
         </div>
       ) : (
         // eslint-disable-next-line @next/next/no-img-element -- previewing a freshly uploaded/remote Cloudinary URL

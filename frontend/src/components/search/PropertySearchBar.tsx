@@ -3,8 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { Search } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Input } from "@/components/ui/Input";
-import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { buildSearchQuery } from "@/lib/searchParams";
 
 export function PropertySearchBar() {
@@ -26,8 +26,9 @@ export function PropertySearchBar() {
         placeholder="Search by title, city, or locality..."
         value={value}
         onChange={(e) => setValue(e.target.value)}
+        className="h-11"
       />
-      <Button type="submit">
+      <Button type="submit" className="h-11 bg-emerald px-5 text-white hover:bg-emerald-hover">
         <Search size={16} /> Search
       </Button>
     </form>

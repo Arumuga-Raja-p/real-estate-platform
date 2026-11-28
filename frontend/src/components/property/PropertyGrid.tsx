@@ -1,5 +1,6 @@
 import { PropertyCard } from "@/components/property/PropertyCard";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { EmptyState } from "@/components/ui/legacy/EmptyState";
+import { StaggerGroup } from "@/components/motion/StaggerGroup";
 import type { Property } from "@/types/property";
 
 export function PropertyGrid({ properties }: { properties: Property[] }) {
@@ -13,10 +14,10 @@ export function PropertyGrid({ properties }: { properties: Property[] }) {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <StaggerGroup className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {properties.map((property) => (
         <PropertyCard key={property.id} property={property} />
       ))}
-    </div>
+    </StaggerGroup>
   );
 }

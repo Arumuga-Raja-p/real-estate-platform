@@ -16,16 +16,16 @@ export function InquiryCard({
   personLabel?: string;
 }) {
   return (
-    <div className="rounded border border-border p-4">
+    <div className="rounded-2xl border border-border bg-card p-4">
       <div className="mb-1 flex items-center justify-between gap-2">
-        <Link href={`/properties/${propertyId}`} className="font-medium text-foreground hover:underline">
+        <Link href={`/properties/${propertyId}`} className="font-medium text-foreground hover:text-emerald hover:underline">
           {propertyTitle}
         </Link>
         <span className="text-xs text-foreground-muted">
           {new Date(createdAt).toLocaleDateString()}
         </span>
       </div>
-      {personLabel && <p className="mb-1 text-xs text-foreground-muted">{personLabel}</p>}
+      {personLabel && <p className="mb-1 text-xs font-medium text-emerald">{personLabel}</p>}
       <p className="text-sm text-foreground-muted">{message}</p>
     </div>
   );

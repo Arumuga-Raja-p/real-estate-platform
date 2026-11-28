@@ -82,7 +82,7 @@ function TabButton({
       onClick={onClick}
       className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
         active
-          ? "border-primary text-primary"
+          ? "border-emerald text-emerald"
           : "border-transparent text-foreground-muted hover:text-foreground"
       }`}
     >

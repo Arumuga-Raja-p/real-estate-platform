@@ -1,16 +1,33 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/Button";
+import { Reveal } from "@/components/motion/Reveal";
+import { buttonVariants } from "@/components/ui/button";
 
 export function HomeCTA() {
   return (
-    <div className="flex flex-col items-center gap-3 rounded border border-border bg-background-subtle py-10 text-center">
-      <h2 className="text-xl font-bold text-foreground">Have a property to sell or rent?</h2>
-      <p className="max-w-md text-sm text-foreground-muted">
-        List it in minutes and reach buyers browsing the platform.
-      </p>
-      <Link href="/create-property" className={buttonVariants("primary", "md")}>
-        List a property
-      </Link>
-    </div>
+    <Reveal>
+      <div className="relative overflow-hidden rounded-2xl bg-navy px-6 py-14 text-center shadow-lg sm:px-12">
+        <div
+          aria-hidden
+          className="absolute -right-24 -top-24 size-64 rounded-full bg-emerald/20 blur-3xl"
+        />
+        <div aria-hidden className="absolute -bottom-24 -left-24 size-64 rounded-full bg-gold/20 blur-3xl" />
+
+        <div className="relative z-10 flex flex-col items-center gap-4">
+          <h2 className="text-2xl font-bold text-white sm:text-3xl">Have a property to sell or rent?</h2>
+          <p className="max-w-md text-sm text-white/80">
+            List it in minutes and reach buyers browsing the platform. Zero brokerage, always.
+          </p>
+          <Link
+            href="/create-property"
+            className={buttonVariants({
+              size: "lg",
+              className: "h-12 bg-gold px-8 font-semibold text-navy hover:bg-gold-hover",
+            })}
+          >
+            Post Free
+          </Link>
+        </div>
+      </div>
+    </Reveal>
   );
 }

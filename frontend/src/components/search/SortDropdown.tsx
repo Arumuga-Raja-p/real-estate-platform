@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Select } from "@/components/ui/Select";
+import { Select } from "@/components/ui/legacy/Select";
 import { buildSearchQuery } from "@/lib/searchParams";
 import type { SortOption } from "@/types/search";
 
@@ -26,7 +26,7 @@ export function SortDropdown() {
         const query = buildSearchQuery(searchParams, { sort: e.target.value });
         router.push(`${pathname}?${query}`);
       }}
-      className="w-auto"
+      className="h-10 w-auto"
     />
   );
 }

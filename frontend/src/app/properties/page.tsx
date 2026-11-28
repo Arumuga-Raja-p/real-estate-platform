@@ -21,8 +21,13 @@ export default function PropertiesPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Container className="py-12">
-      <h1 className="mb-6 text-2xl font-bold text-foreground">Browse Properties</h1>
+    <Container className="flex flex-col gap-6 py-10">
+      <div>
+        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">Browse Properties</h1>
+        <p className="mt-1 text-sm text-foreground-muted">
+          Every listing here comes straight from the owner - zero brokerage.
+        </p>
+      </div>
       <Suspense fallback={<p className="text-sm text-foreground-muted">Loading...</p>}>
         <div className="flex flex-col gap-4">
           <PropertySearchBar />

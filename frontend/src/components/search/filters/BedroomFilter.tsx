@@ -1,4 +1,4 @@
-import { Select } from "@/components/ui/Select";
+import { Select } from "@/components/ui/legacy/Select";
 
 const BEDROOM_OPTIONS = [
   { value: "1", label: "1+ BHK" },

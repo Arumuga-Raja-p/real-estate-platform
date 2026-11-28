@@ -1,4 +1,5 @@
-import { Button } from "@/components/ui/Button";
+import { Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function FormActions({
   submitLabel,
@@ -16,7 +17,8 @@ export function FormActions({
           Cancel
         </Button>
       )}
-      <Button type="submit" disabled={isSubmitting}>
+      <Button type="submit" disabled={isSubmitting} className="bg-emerald text-white hover:bg-emerald-hover">
+        {isSubmitting && <Loader2 className="size-4 animate-spin" />}
         {isSubmitting ? "Saving..." : submitLabel}
       </Button>
     </div>

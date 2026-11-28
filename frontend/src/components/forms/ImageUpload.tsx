@@ -73,7 +73,7 @@ export function ImageUpload({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded border border-dashed border-border text-foreground-muted hover:border-primary hover:text-primary"
+            className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border text-foreground-muted transition-colors hover:border-emerald hover:text-emerald"
           >
             <ImagePlus size={20} />
             <span className="text-xs">Add photo</span>

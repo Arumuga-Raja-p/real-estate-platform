@@ -2,7 +2,9 @@
 
 import { forwardRef, useId, useState, type InputHTMLAttributes } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { Input } from "@/components/ui/Input";
+import { AnimatePresence, motion } from "framer-motion";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   label: string;
@@ -17,17 +19,17 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
 
     return (
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={inputId} className="text-sm font-medium text-foreground">
+        <Label htmlFor={inputId} className="text-foreground">
           {label}
-        </label>
+        </Label>
         <div className="relative">
           <Input
             ref={ref}
             id={inputId}
             type={visible ? "text" : "password"}
-            error={Boolean(error)}
+            aria-invalid={Boolean(error)}
             aria-describedby={error ? `${inputId}-error` : undefined}
-            className="pr-10"
+            className="h-11 pr-10"
             {...inputProps}
           />
           <button
@@ -39,11 +41,20 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             {visible ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         </div>
-        {error && (
-          <p id={`${inputId}-error`} className="text-sm text-error">
-            {error}
-          </p>
-        )}
+        <AnimatePresence initial={false}>
+          {error && (
+            <motion.p
+              id={`${inputId}-error`}
+              role="alert"
+              initial={{ opacity: 0, y: -4, height: 0 }}
+              animate={{ opacity: 1, y: 0, height: "auto" }}
+              exit={{ opacity: 0, y: -4, height: 0 }}
+              className="text-sm text-error"
+            >
+              {error}
+            </motion.p>
+          )}
+        </AnimatePresence>
       </div>
     );
   }

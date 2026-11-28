@@ -1,5 +1,7 @@
 import { useFormContext } from "react-hook-form";
+import { MapPin } from "lucide-react";
 import { FormField } from "@/components/auth/FormField";
+import { FormSection } from "@/components/forms/FormSection";
 import type { PropertyFormInput } from "@/lib/validation/property";
 
 export function LocationForm() {
@@ -9,9 +11,7 @@ export function LocationForm() {
   } = useFormContext<PropertyFormInput>();
 
   return (
-    <fieldset className="flex flex-col gap-5">
-      <legend className="mb-1 text-sm font-semibold text-foreground">Location</legend>
-
+    <FormSection icon={MapPin} title="Location">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <FormField label="City" placeholder="Chennai" error={errors.city?.message} {...register("city")} />
         <FormField
@@ -28,6 +28,6 @@ export function LocationForm() {
         error={errors.address?.message}
         {...register("address")}
       />
-    </fieldset>
+    </FormSection>
   );
 }

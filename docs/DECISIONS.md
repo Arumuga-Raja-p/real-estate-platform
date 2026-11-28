@@ -47,3 +47,11 @@ Written up honestly so they can be defended in an interview rather than discover
 **What**: `Inquiry` has `@@unique([propertyId, senderId])`. The service layer catches the resulting `P2002` Prisma error and translates it into a clean `409 Conflict` rather than a raw database error.
 
 **Why this matters**: an application-level "check if one exists, then create" (two separate queries) has a race condition — two near-simultaneous requests can both pass the check before either commits. The database constraint is the actual guarantee; the service-layer translation only exists to produce a better error message, not to provide the correctness itself.
+
+## "Request a visit" has no dedicated scheduling endpoint — it's a tagged inquiry
+
+**What**: the property detail page's "Request a visit" button opens a modal collecting a date, a time slot, and an optional note, then sends it through the existing `POST /api/properties/:id/inquiries` endpoint with the date/slot composed into the inquiry `message` text. There is no `Visit`/`Appointment` model or route anywhere in the backend (confirmed by grepping routes, controllers, services, and the Prisma schema).
+
+**Why**: the brief for the frontend rebuild asked for a visit-scheduling feature, but building a fake endpoint or a UI control with no real effect would violate the project's standing rule against dead/stub controls. Reusing the inquiry endpoint keeps the feature real and testable end-to-end (the owner receives an actual inquiry row they can read in their dashboard), at the cost of inheriting the inquiry rules that don't quite fit a visit request: the 10-per-15-minutes rate limit, the one-inquiry-per-property-per-sender unique constraint (so a user can't also send a normal inquiry and a visit request for the same property — the second attempt gets the same `409` as a duplicate inquiry), and no structured date/time field for the owner to filter or sort on, since it's just text inside `message`.
+
+**Not fixed**: a real implementation would add a `PropertyVisit` model (date, time slot, status, relations to property/requester) and dedicated routes. Deferred as out of scope for this assignment's size; this decision exists so the trade-off is explicit rather than silently hidden behind a button that looks like it has its own backend.

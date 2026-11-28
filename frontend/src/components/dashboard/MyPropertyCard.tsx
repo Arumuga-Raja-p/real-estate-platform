@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { Loader2 } from "lucide-react";
 import { PropertyStatusBadge } from "@/components/property/PropertyStatusBadge";
 import { PropertyPrice } from "@/components/property/PropertyPrice";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/button";
 import { deleteProperty } from "@/services/propertyService";
 import { ApiError } from "@/lib/apiClient";
 import type { Property } from "@/types/property";
@@ -39,19 +41,20 @@ export function MyPropertyCard({
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded border border-border p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-3">
-        <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center overflow-hidden rounded bg-background-subtle text-xs text-foreground-muted">
+        <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl bg-background-subtle">
           {property.images[0] ? (
-            // eslint-disable-next-line @next/next/no-img-element -- previewing a remote Cloudinary URL
-            <img src={property.images[0].url} alt={property.title} className="h-full w-full object-cover" />
+            <Image src={property.images[0].url} alt={property.title} fill sizes="64px" className="object-cover" />
           ) : (
-            "No image"
+            <div className="flex h-full w-full items-center justify-center text-xs text-foreground-muted">
+              No image
+            </div>
           )}
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <Link href={`/properties/${property.id}`} className="font-medium text-foreground hover:underline">
+            <Link href={`/properties/${property.id}`} className="font-medium text-foreground hover:text-emerald hover:underline">
               {property.title}
             </Link>
             <PropertyStatusBadge status={property.status} />
@@ -59,16 +62,17 @@ export function MyPropertyCard({
           <p className="text-sm text-foreground-muted">
             {property.locality}, {property.city}
           </p>
-          <PropertyPrice price={property.price} className="text-sm font-semibold text-primary" />
+          <PropertyPrice price={property.price} className="text-sm font-semibold text-navy" />
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-3">
         {error && <p className="text-sm text-error">{error}</p>}
-        <Link href={`/edit-property/${property.id}`} className="text-sm text-primary hover:underline">
+        <Link href={`/edit-property/${property.id}`} className="text-sm font-medium text-emerald hover:underline">
           Edit
         </Link>
         <Button type="button" variant="outline" size="sm" disabled={isDeleting} onClick={handleDelete}>
+          {isDeleting && <Loader2 className="size-4 animate-spin" />}
           {isDeleting ? "Deleting..." : "Delete"}
         </Button>
       </div>

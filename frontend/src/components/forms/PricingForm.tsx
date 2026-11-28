@@ -1,5 +1,7 @@
 import { useFormContext } from "react-hook-form";
+import { IndianRupee } from "lucide-react";
 import { FormField } from "@/components/auth/FormField";
+import { FormSection } from "@/components/forms/FormSection";
 import type { PropertyFormInput } from "@/lib/validation/property";
 
 export function PricingForm() {
@@ -9,9 +11,7 @@ export function PricingForm() {
   } = useFormContext<PropertyFormInput>();
 
   return (
-    <fieldset className="flex flex-col gap-5">
-      <legend className="mb-1 text-sm font-semibold text-foreground">Pricing</legend>
-
+    <FormSection icon={IndianRupee} title="Pricing">
       <FormField
         label="Price (₹)"
         type="number"
@@ -21,6 +21,6 @@ export function PricingForm() {
         error={errors.price?.message}
         {...register("price")}
       />
-    </fieldset>
+    </FormSection>
   );
 }

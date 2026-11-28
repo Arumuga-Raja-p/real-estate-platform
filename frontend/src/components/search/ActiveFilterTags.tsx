@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { buildSearchQuery } from "@/lib/searchParams";
 import { PROPERTY_TYPE_LABELS } from "@/constants/property";
@@ -39,17 +40,23 @@ export function ActiveFilterTags() {
 
   return (
     <div className="flex flex-wrap gap-2">
-      {activeFilters.map(({ key, value }) => (
-        <button
-          key={key}
-          type="button"
-          onClick={() => removeFilter(key)}
-          className="flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-xs text-primary hover:bg-primary/20"
-        >
-          {LABELS[key]?.(value) ?? value}
-          <X size={12} />
-        </button>
-      ))}
+      <AnimatePresence initial={false}>
+        {activeFilters.map(({ key, value }) => (
+          <motion.button
+            key={key}
+            type="button"
+            layout
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            onClick={() => removeFilter(key)}
+            className="flex items-center gap-1 rounded-full bg-emerald/10 px-3 py-1 text-xs font-medium text-emerald hover:bg-emerald/20"
+          >
+            {LABELS[key]?.(value) ?? value}
+            <X size={12} />
+          </motion.button>
+        ))}
+      </AnimatePresence>
     </div>
   );
 }

@@ -19,7 +19,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         ref={ref}
         aria-invalid={error}
         className={cn(
-          "h-11 w-full rounded border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary disabled:opacity-50",
+          "h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-shadow focus:border-emerald focus:ring-2 focus:ring-emerald/20 disabled:opacity-50",
           error && "border-error focus:border-error",
           className
         )}

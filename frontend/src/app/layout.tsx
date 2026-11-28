@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { AuthProvider } from "@/hooks/useAuth";
+import { QueryProvider } from "@/components/providers/QueryProvider";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -39,11 +41,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} h-full antialiased`}>
+    <html lang="en" className={cn("h-full", "antialiased", manrope.variable, "font-sans")}>
       <body className="min-h-full flex flex-col font-sans">
-        <AuthProvider>
-          <MainLayout>{children}</MainLayout>
-        </AuthProvider>
+        <QueryProvider>
+          <AuthProvider>
+            <MainLayout>{children}</MainLayout>
+          </AuthProvider>
+        </QueryProvider>
       </body>
     </html>
   );
