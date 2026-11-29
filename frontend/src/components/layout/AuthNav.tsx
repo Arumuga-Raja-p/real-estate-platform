@@ -28,16 +28,16 @@ export function AuthNav() {
   const router = useRouter();
 
   if (isLoading) {
-    return <div className="h-9 w-20" aria-hidden />;
+    return <div className="h-8 w-8 sm:h-9 sm:w-20" aria-hidden />;
   }
 
   if (user) {
     return (
-      <div className="flex items-center gap-3">
+      <div className="flex items-center justify-center">
         <DropdownMenu>
-          <DropdownMenuTrigger className="flex items-center gap-2 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-emerald">
-            <Avatar>
-              <AvatarFallback className="bg-navy text-white text-xs font-semibold">
+          <DropdownMenuTrigger className="flex size-8 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-emerald sm:size-9">
+            <Avatar className="size-8 sm:size-9">
+              <AvatarFallback className="bg-navy text-xs font-semibold text-white">
                 {initials(user.name)}
               </AvatarFallback>
             </Avatar>
@@ -70,12 +70,12 @@ export function AuthNav() {
 
   return (
     <>
-      <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+      <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm", className: "hidden sm:inline-flex" })}>
         Log in
       </Link>
       <Link
         href="/create-property"
-        className={buttonVariants({ size: "sm", className: "bg-gold text-navy hover:bg-gold-hover font-semibold" })}
+        className={buttonVariants({ variant: "gold", size: "sm", className: "rounded-full px-3 sm:rounded-lg sm:px-2.5" })}
       >
         Post Free
       </Link>

@@ -15,7 +15,7 @@ export default function Home() {
     <>
       <HomeHero />
       <Container className="flex flex-col gap-20 pb-16 sm:gap-24 sm:pb-20">
-        <div className="relative z-10 -mt-16 sm:-mt-18">
+        <div className="relative z-10 mt-6 sm:-mt-18">
           <CategoryTiles />
         </div>
         <Suspense fallback={<p className="text-sm text-foreground-muted">Loading listings...</p>}>

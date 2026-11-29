@@ -75,9 +75,12 @@ const STYLES = `
 .bf-root [data-bf-anim] { animation-play-state: paused; }
 .bf-root[data-inview="true"] [data-bf-anim] { animation-play-state: running; }
 .bf-origin { transform-box: fill-box; transform-origin: center; }
+.bf-card { transition: border-color .3s ease, box-shadow .3s ease; }
+.bf-card:hover { border-color: color-mix(in srgb, var(--bf-accent) 35%, var(--border)); }
 @media (prefers-reduced-motion: reduce) {
   .bf-root [data-bf-anim] { animation: none !important; }
   .bf-root [data-bf-enter] { transition: none !important; }
+  .bf-spotlight { display: none !important; }
 }
 `;
 
@@ -618,9 +621,23 @@ export function BentoFeatures({
   ...props
 }: BentoFeaturesProps) {
   const ref = React.useRef<HTMLElement>(null);
+  const frameRef = React.useRef<HTMLDivElement>(null);
   const [inView, setInView] = React.useState(false);
   const [seen, setSeen] = React.useState(false);
   const [gauge, setGauge] = React.useState(0.12);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = frameRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--bf-mx", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--bf-my", `${e.clientY - rect.top}px`);
+    el.style.setProperty("--bf-active", "1");
+  };
+
+  const handlePointerLeave = () => {
+    frameRef.current?.style.setProperty("--bf-active", "0");
+  };
 
   React.useEffect(() => {
     const el = ref.current;
@@ -682,22 +699,60 @@ export function BentoFeatures({
       {...props}
     >
       <style>{STYLES}</style>
-      <div className="mx-auto max-w-[1040px] rounded-[2.25rem] border border-border/70 bg-muted/50 shadow-[inset_0_1px_0_rgba(255,255,255,.05)] px-4 pb-4 pt-10 sm:px-9 sm:pb-9 sm:pt-14">
+      <div
+        ref={frameRef}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        className="relative mx-auto max-w-[1040px] overflow-hidden rounded-[2.25rem] border border-border/70 bg-muted/50 px-4 pb-4 pt-10 shadow-[inset_0_1px_0_rgba(255,255,255,.05)] sm:px-9 sm:pb-9 sm:pt-14"
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, color-mix(in srgb, var(--foreground) 12%, transparent) 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+          }}
+        />
+        <div
+          aria-hidden
+          className="bf-spotlight pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: "var(--bf-active, 0)",
+            backgroundImage:
+              "radial-gradient(circle, color-mix(in srgb, var(--bf-accent) 55%, transparent) 1.2px, transparent 1.2px)",
+            backgroundSize: "22px 22px",
+            maskImage:
+              "radial-gradient(240px circle at var(--bf-mx, 50%) var(--bf-my, 50%), #000 0%, transparent 75%)",
+            WebkitMaskImage:
+              "radial-gradient(240px circle at var(--bf-mx, 50%) var(--bf-my, 50%), #000 0%, transparent 75%)",
+          }}
+        />
+        <div
+          aria-hidden
+          className="bf-spotlight pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: "var(--bf-active, 0)",
+            background:
+              "radial-gradient(420px circle at var(--bf-mx, 50%) var(--bf-my, 50%), color-mix(in srgb, var(--bf-accent) 13%, transparent), rgba(214, 168, 95, 0.06) 45%, transparent 75%)",
+          }}
+        />
+
         <h2
           {...enter(0)}
-          className="mx-auto max-w-2xl text-balance text-center text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[2.75rem]"
+          className="relative z-10 mx-auto max-w-2xl text-balance text-center text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[2.75rem]"
           style={{ ...enter(0).style, fontFamily }}
         >
           {heading}
         </h2>
 
-        <div className="mt-9 grid grid-cols-1 gap-3.5 sm:mt-12 md:grid-cols-6 md:gap-4">
+        <div className="relative z-10 mt-9 grid grid-cols-1 gap-3.5 sm:mt-12 md:grid-cols-6 md:gap-4">
           {cards.map((card, i) => (
             <article
               key={card.key}
               {...enter(i + 1)}
               className={cn(
-                "group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card text-card-foreground",
+                "bf-card group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card text-card-foreground",
                 "shadow-[0_1px_2px_rgba(0,0,0,.04),0_12px_28px_-18px_rgba(0,0,0,.18)] hover:shadow-[0_1px_2px_rgba(0,0,0,.05),0_22px_44px_-20px_rgba(0,0,0,.28)]",
                 card.wide ? "md:col-span-3" : "md:col-span-2"
               )}
@@ -706,6 +761,14 @@ export function BentoFeatures({
                 aria-hidden
                 className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.05]"
                 style={{ background: "linear-gradient(180deg, rgba(255,255,255,.045), transparent 34%)" }}
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                style={{
+                  background:
+                    "radial-gradient(280px circle at 50% 0%, color-mix(in srgb, var(--bf-accent) 9%, transparent), transparent 70%)",
+                }}
               />
               <div className={cn("relative w-full overflow-hidden", card.wide ? "h-[214px]" : "h-[204px]")}>
                 {card.art}

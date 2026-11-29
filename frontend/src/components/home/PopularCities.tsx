@@ -103,7 +103,7 @@ export function PopularCities() {
                       className="object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" />
-                    <div className="relative z-10 p-4 text-white">
+                    <div className={cn("relative z-10 p-4 text-white", offset > 0 && "text-right")}>
                       <p className="text-lg font-semibold">{city.name}</p>
                       <p className="text-sm text-white/80">{city.count} properties</p>
                     </div>

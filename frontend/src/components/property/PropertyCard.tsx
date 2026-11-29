@@ -29,7 +29,7 @@ export function PropertyCard({ property }: { property: Property }) {
             No image yet
           </div>
         )}
-        <div className="absolute left-3 top-3">
+        <div className="absolute left-3 top-3 rounded bg-white/95 shadow-sm backdrop-blur-sm">
           <PropertyStatusBadge status={property.status} />
         </div>
         <div className="absolute right-3 top-3">

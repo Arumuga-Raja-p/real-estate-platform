@@ -3,10 +3,18 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Home, MapPin, Building2, IndianRupee, Search } from "lucide-react";
+import { Home, MapPin, Building2, IndianRupee, Search, ChevronDown, Check, type LucideIcon } from "lucide-react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { AnimatedText } from "@/components/motion/AnimatedText";
 import { CountUp } from "@/components/motion/CountUp";
+import { LiquidMetalBorder } from "@/components/ui/liquid-metal-button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
 import { HERO_IMAGES, TESTIMONIAL_AVATARS } from "@/lib/images";
 import { PROPERTY_TYPE_OPTIONS } from "@/constants/property";
 import type { PropertyType } from "@/types/property";
@@ -18,6 +26,74 @@ const PRICE_RANGES = [
   { label: "₹1Cr – ₹2Cr", min: 10_000_000, max: 20_000_000 },
   { label: "Above ₹2Cr", min: 20_000_000, max: undefined },
 ] as const;
+
+const PROPERTY_TYPE_ITEMS: { value: string; label: string }[] = [
+  { value: "ALL", label: "Any type" },
+  ...PROPERTY_TYPE_OPTIONS,
+];
+
+function HeroFilterDropdown({
+  icon: Icon,
+  label,
+  valueLabel,
+  options,
+  selectedValue,
+  onSelect,
+  className,
+}: {
+  icon: LucideIcon;
+  label: string;
+  valueLabel: string;
+  options: { value: string; label: string }[];
+  selectedValue: string;
+  onSelect: (value: string) => void;
+  className?: string;
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        className={cn(
+          "group flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left outline-none transition-colors hover:bg-background-subtle/70 sm:flex-1 sm:rounded-full sm:px-3.5 sm:py-1.5",
+          className
+        )}
+      >
+        <Icon size={15} className="shrink-0 text-emerald" />
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-[10px] font-medium leading-tight text-foreground-muted">{label}</span>
+          <span className="truncate text-[13px] font-medium leading-4 text-foreground">
+            {valueLabel}
+          </span>
+        </span>
+        <ChevronDown
+          size={14}
+          className="shrink-0 text-foreground-muted transition-transform duration-200 group-aria-expanded:rotate-180"
+        />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="start"
+        sideOffset={10}
+        className="min-w-48 rounded-2xl border border-border/80 bg-white/95 p-1.5 shadow-xl backdrop-blur-md"
+      >
+        {options.map((opt) => {
+          const active = opt.value === selectedValue;
+          return (
+            <DropdownMenuItem
+              key={opt.value}
+              onClick={() => onSelect(opt.value)}
+              className={cn(
+                "flex cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-[13px] transition-colors focus:bg-emerald/10 focus:text-emerald",
+                active ? "bg-emerald/10 font-semibold text-emerald" : "font-medium text-foreground"
+              )}
+            >
+              <span>{opt.label}</span>
+              {active && <Check size={14} className="shrink-0 text-emerald" />}
+            </DropdownMenuItem>
+          );
+        })}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 export function HomeHero() {
   const router = useRouter();
@@ -51,7 +127,9 @@ export function HomeHero() {
 
   return (
     <section ref={sectionRef} className="-mt-18 px-2 sm:-mt-21 sm:px-3">
-      <div className="relative isolate flex min-h-[600px] flex-col overflow-hidden rounded-[2rem] shadow-2xl sm:min-h-[640px] lg:min-h-[clamp(580px,calc(100svh-6.5rem),690px)]">
+      <div className="relative rounded-[2rem] p-[2px] shadow-2xl">
+        <LiquidMetalBorder className="rounded-[2rem]" />
+        <div className="relative z-[1] isolate flex min-h-[560px] flex-col overflow-hidden rounded-[calc(2rem-2px)] bg-navy sm:min-h-[640px] lg:min-h-[clamp(580px,calc(100svh-6.5rem),690px)]">
         <div className="absolute inset-0 -z-10">
           <AnimatePresence mode="sync">
             <motion.div
@@ -71,6 +149,7 @@ export function HomeHero() {
               />
             </motion.div>
           </AnimatePresence>
+          <div className="absolute inset-0 bg-gradient-to-b from-navy/85 via-navy/55 to-navy/85 sm:hidden" />
           <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/70 to-navy/20" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-transparent" />
         </div>
@@ -91,19 +170,19 @@ export function HomeHero() {
           </p>
         </div>
 
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-6 px-6 pb-24 pt-24 sm:px-8 sm:pb-24 sm:pt-24 lg:px-8">
-          <div className="flex max-w-2xl flex-col gap-4">
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold text-navy backdrop-blur">
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-5 px-4 pb-10 pt-20 sm:gap-6 sm:px-8 sm:pb-24 sm:pt-24 lg:px-8">
+          <div className="flex max-w-2xl flex-col gap-3.5 sm:gap-4">
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1 text-xs font-semibold text-navy backdrop-blur sm:px-4 sm:py-1.5">
               <Home size={13} />
               Buy &middot; Rent &middot; List
             </span>
 
-            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-[2rem] leading-[1.12] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               <AnimatedText text="Discover spaces that" className="block sm:whitespace-nowrap" />
               <span className="block">
                 feel like{" "}
                 <span className="relative inline-block">
-                  <span className="bg-gradient-to-r from-emerald to-gold bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#34d399] via-[#a7c97c] to-gold bg-clip-text text-transparent">
                     Home
                   </span>
                   <svg
@@ -130,13 +209,15 @@ export function HomeHero() {
           {/* Search pill */}
           <form
             onSubmit={handleSubmit}
-            className="mt-2 flex w-full max-w-2xl flex-col gap-1.5 rounded-2xl bg-white p-1.5 shadow-2xl sm:flex-row sm:items-center sm:gap-0 sm:rounded-full sm:p-1.5"
+            className="mt-1 grid w-full max-w-2xl grid-cols-2 rounded-2xl bg-white p-1.5 shadow-2xl sm:mt-2 sm:flex sm:flex-row sm:items-center sm:gap-0 sm:rounded-full sm:p-1.5"
           >
-            <label className="flex flex-1 items-center gap-2 rounded-xl px-3.5 py-1.5 sm:rounded-none sm:border-r sm:border-border">
+            <label className="col-span-2 flex items-center gap-2 border-b border-border/70 px-3 py-2 sm:col-span-1 sm:flex-1 sm:border-b-0 sm:border-r sm:border-border sm:px-3.5 sm:py-1.5">
               <MapPin size={15} className="shrink-0 text-emerald" />
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="text-[10px] font-medium leading-tight text-foreground-muted">Location</span>
                 <input
+                  id="hero-city"
+                  name="city"
                   aria-label="City"
                   placeholder="e.g. Chennai"
                   value={city}
@@ -146,77 +227,61 @@ export function HomeHero() {
               </span>
             </label>
 
-            <label className="flex flex-1 items-center gap-2 rounded-xl px-3.5 py-1.5 sm:rounded-none sm:border-r sm:border-border">
-              <Building2 size={15} className="shrink-0 text-emerald" />
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-[10px] font-medium leading-tight text-foreground-muted">Property type</span>
-                <select
-                  aria-label="Property type"
-                  value={propertyType}
-                  onChange={(e) => setPropertyType(e.target.value as PropertyType | "ALL")}
-                  className="h-4.5 w-full truncate bg-transparent text-[13px] font-medium leading-4 text-foreground outline-none"
-                >
-                  <option value="ALL">Any type</option>
-                  {PROPERTY_TYPE_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                    </option>
-                  ))}
-                </select>
-              </span>
-            </label>
+            <HeroFilterDropdown
+              icon={Building2}
+              label="Property type"
+              valueLabel={
+                PROPERTY_TYPE_ITEMS.find((item) => item.value === propertyType)?.label ?? "Any type"
+              }
+              options={PROPERTY_TYPE_ITEMS}
+              selectedValue={propertyType}
+              onSelect={(val) => setPropertyType(val as PropertyType | "ALL")}
+              className="col-span-1 border-r border-border/70 sm:rounded-none sm:border-border"
+            />
 
-            <label className="flex flex-1 items-center gap-2 rounded-xl px-3.5 py-1.5 sm:rounded-none">
-              <IndianRupee size={15} className="shrink-0 text-emerald" />
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-[10px] font-medium leading-tight text-foreground-muted">Price range</span>
-                <select
-                  aria-label="Price range"
-                  value={priceRangeIndex}
-                  onChange={(e) => setPriceRangeIndex(Number(e.target.value))}
-                  className="h-4.5 w-full truncate bg-transparent text-[13px] font-medium leading-4 text-foreground outline-none"
-                >
-                  {PRICE_RANGES.map((range, i) => (
-                    <option key={range.label} value={i}>
-                      {range.label}
-                    </option>
-                  ))}
-                </select>
-              </span>
-            </label>
+            <HeroFilterDropdown
+              icon={IndianRupee}
+              label="Price range"
+              valueLabel={PRICE_RANGES[priceRangeIndex].label}
+              options={PRICE_RANGES.map((range, i) => ({ value: String(i), label: range.label }))}
+              selectedValue={String(priceRangeIndex)}
+              onSelect={(val) => setPriceRangeIndex(Number(val))}
+              className="col-span-1 sm:rounded-none"
+            />
 
             <button
               type="submit"
-              className="flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald px-5 text-xs font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-emerald-hover hover:shadow-md active:translate-y-0 sm:text-sm"
+              className="col-span-2 mt-1 flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald px-5 text-xs font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-emerald-hover hover:shadow-md active:translate-y-0 sm:col-span-1 sm:mt-0 sm:rounded-full sm:text-sm"
             >
               <Search size={15} />
               Search
             </button>
           </form>
 
-          <dl className="flex flex-wrap items-center gap-x-10 gap-y-4">
-            <div>
+          <dl className="grid grid-cols-3 divide-x divide-white/15 sm:flex sm:flex-wrap sm:items-center sm:gap-x-10 sm:gap-y-4 sm:divide-x-0">
+            <div className="pr-2 sm:pr-0">
               <dt className="sr-only">Properties listed</dt>
-              <dd className="text-2xl font-bold text-white">
+              <dd className="text-xl font-bold text-white sm:text-2xl">
                 <CountUp to={50000} suffix="+" />
               </dd>
-              <p className="text-sm text-white/70">Properties listed</p>
+              <p className="text-xs text-white/70 sm:text-sm">Properties listed</p>
             </div>
-            <div>
+            <div className="px-2 sm:px-0">
               <dt className="sr-only">Brokerage</dt>
-              <dd className="text-2xl font-bold text-white">
+              <dd className="text-xl font-bold text-white sm:text-2xl">
                 <CountUp to={0} suffix="%" />
               </dd>
-              <p className="text-sm text-white/70">Brokerage</p>
+              <p className="text-xs text-white/70 sm:text-sm">Brokerage</p>
             </div>
-            <div>
+            <div className="pl-2 sm:pl-0">
               <dt className="sr-only">Verified owners</dt>
-              <dd className="text-2xl font-bold text-white">
+              <dd className="text-xl font-bold text-white sm:text-2xl">
                 <CountUp to={10000} suffix="+" />
               </dd>
-              <p className="text-sm text-white/70">Verified owners</p>
+              <p className="text-xs text-white/70 sm:text-sm">Verified owners</p>
             </div>
           </dl>
+          </div>
         </div>
       </div>
     </section>

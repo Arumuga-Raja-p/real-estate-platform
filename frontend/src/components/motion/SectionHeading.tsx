@@ -41,9 +41,16 @@ export function SectionHeading({
   if (reduceMotion) {
     return (
       <div className={cn(align === "center" && "text-center", className)}>
-        <h2 className={cn("text-2xl font-bold text-foreground sm:text-3xl", headingClassName)}>{title}</h2>
+        <h2
+          className={cn(
+            "text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] text-foreground sm:text-[2.75rem]",
+            headingClassName
+          )}
+        >
+          {title}
+        </h2>
         {description && (
-          <p className={cn("mt-1 text-sm text-foreground-muted", descriptionClassName)}>{description}</p>
+          <p className={cn("mt-2 text-sm text-foreground-muted", descriptionClassName)}>{description}</p>
         )}
       </div>
     );
@@ -57,7 +64,13 @@ export function SectionHeading({
       viewport={{ once: true, margin: "-80px" }}
       transition={{ staggerChildren: 0.06 }}
     >
-      <h2 className={cn("text-2xl font-bold text-foreground sm:text-3xl", headingClassName)} aria-label={title}>
+      <h2
+        className={cn(
+          "text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] text-foreground sm:text-[2.75rem]",
+          headingClassName
+        )}
+        aria-label={title}
+      >
         {words.map((word, i) => (
           <span key={i}>
             <motion.span
@@ -76,7 +89,7 @@ export function SectionHeading({
         <motion.p
           variants={descriptionVariants}
           transition={{ duration: DURATION.base, ease: EASE_PREMIUM }}
-          className={cn("mt-1 text-sm text-foreground-muted", descriptionClassName)}
+          className={cn("mt-2 text-sm text-foreground-muted", descriptionClassName)}
         >
           {description}
         </motion.p>

@@ -6,11 +6,11 @@ import { MAIN_NAV_LINKS } from "@/constants/nav";
 
 export function Header() {
   return (
-    <header className="fixed inset-x-0 top-3 z-40 px-3 sm:top-6 sm:px-4">
+    <header className="fixed inset-x-0 top-4 z-40 px-4 sm:top-6 sm:px-4">
       <Container className="max-w-3xl px-0 sm:px-0 lg:px-0">
-        <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-full border border-border/60 bg-white/90 px-3 shadow-[0_8px_24px_rgba(23,43,77,0.1)] backdrop-blur-md sm:h-16 sm:gap-6 sm:px-5">
+        <div className="flex h-12 items-center justify-between gap-2 rounded-full border border-border/60 bg-white/90 pl-3 pr-2 shadow-[0_8px_24px_rgba(23,43,77,0.1)] backdrop-blur-md sm:grid sm:h-16 sm:grid-cols-[1fr_auto_1fr] sm:gap-6 sm:pl-5 sm:pr-3.5">
           <Link href="/" className="flex items-center gap-2 justify-self-start font-bold text-navy">
-            <Image src="/logo.png" alt="" width={40} height={36} className="size-8 sm:size-10" priority />
+            <Image src="/logo.png" alt="" width={40} height={36} className="h-7 w-auto sm:h-9" priority />
             <span className="text-sm sm:text-lg">
               Real<span className="text-emerald">Estate</span>
             </span>
@@ -29,11 +29,9 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="hidden justify-self-end sm:flex items-center gap-3">
+          <div className="flex items-center justify-center justify-self-end gap-2 sm:gap-3">
             <AuthNav />
           </div>
-
-          <div className="justify-self-end sm:hidden" />
         </div>
       </Container>
     </header>
