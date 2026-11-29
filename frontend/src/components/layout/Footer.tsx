@@ -142,7 +142,7 @@ export function Footer() {
             {/* Col 1: Brand + Trending Cities Quick-Jump + Social Dock */}
             <div>
               <Link href="/" className="inline-flex items-center gap-2.5 font-bold text-white">
-                <Image src="/logo.png" alt="" width={36} height={32} className="h-8 w-auto" />
+                <Image src="/logo.png" alt="" width={54} height={48} className="h-11 w-auto sm:h-12" />
                 <span className="text-xl tracking-tight">
                   Real<span className="text-gold">Estate</span>
                 </span>
@@ -280,18 +280,40 @@ export function Footer() {
             RealEstate
           </p>
           {!reduceMotion && (
-            <p
-              className="pointer-events-none absolute inset-x-0 top-8 bg-gradient-to-r from-gold via-emerald-300 to-gold bg-clip-text text-[clamp(3.25rem,13vw,9.5rem)] font-extrabold leading-[0.88] tracking-tighter text-transparent transition-opacity duration-300"
-              style={{
-                opacity: "var(--ft-active, 0)",
-                maskImage:
-                  "radial-gradient(240px circle at var(--wm-mx, 50%) var(--wm-my, 50%), #000 0%, transparent 75%)",
-                WebkitMaskImage:
-                  "radial-gradient(240px circle at var(--wm-mx, 50%) var(--wm-my, 50%), #000 0%, transparent 75%)",
-              }}
-            >
-              RealEstate
-            </p>
+            <>
+              {/* Continuous left-to-right & right-to-left glowing sweep */}
+              <motion.p
+                className="pointer-events-none absolute inset-x-0 top-8 bg-clip-text text-[clamp(3.25rem,13vw,9.5rem)] font-extrabold leading-[0.88] tracking-tighter text-transparent drop-shadow-[0_0_24px_rgba(214,168,95,0.2)]"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(110deg, transparent 22%, rgba(214, 168, 95, 0.85) 45%, rgba(110, 231, 183, 0.95) 50%, rgba(214, 168, 95, 0.85) 55%, transparent 78%)",
+                  backgroundSize: "240% 100%",
+                }}
+                animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
+                transition={{
+                  duration: 4.5,
+                  repeat: Infinity,
+                  repeatType: "mirror",
+                  ease: "easeInOut",
+                }}
+              >
+                RealEstate
+              </motion.p>
+
+              {/* Extra cursor-reactive spotlight on hover */}
+              <p
+                className="pointer-events-none absolute inset-x-0 top-8 bg-gradient-to-r from-gold via-emerald-300 to-gold bg-clip-text text-[clamp(3.25rem,13vw,9.5rem)] font-extrabold leading-[0.88] tracking-tighter text-transparent transition-opacity duration-300"
+                style={{
+                  opacity: "var(--ft-active, 0)",
+                  maskImage:
+                    "radial-gradient(240px circle at var(--wm-mx, 50%) var(--wm-my, 50%), #000 0%, transparent 75%)",
+                  WebkitMaskImage:
+                    "radial-gradient(240px circle at var(--wm-mx, 50%) var(--wm-my, 50%), #000 0%, transparent 75%)",
+                }}
+              >
+                RealEstate
+              </p>
+            </>
           )}
         </div>
 

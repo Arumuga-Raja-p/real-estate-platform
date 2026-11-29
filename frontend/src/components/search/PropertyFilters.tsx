@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { SlidersHorizontal } from "lucide-react";
+import { ChevronDown, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/legacy/Select";
 import { Button } from "@/components/ui/button";
@@ -17,16 +18,14 @@ import { PropertyTypeFilter } from "@/components/search/filters/PropertyTypeFilt
 import { BedroomFilter } from "@/components/search/filters/BedroomFilter";
 import { PriceRangeFilter } from "@/components/search/filters/PriceRangeFilter";
 import { buildSearchQuery } from "@/lib/searchParams";
-import { FURNISHING_OPTIONS } from "@/constants/property";
+import { FURNISHING_OPTIONS, PROPERTY_TYPE_OPTIONS } from "@/constants/property";
+import { DURATION, EASE_PREMIUM } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 import type { FurnishingStatus, PropertyType } from "@/types/property";
 
 function useFilterDraft() {
   const searchParams = useSearchParams();
 
-  // Local draft state so typing in "city" or a price box doesn't trigger a
-  // navigation (and a server refetch) on every keystroke - only "Apply"
-  // commits the draft to the URL, which is the single source of truth the
-  // server-rendered results read from.
   const [city, setCity] = useState(searchParams.get("city") ?? "");
   const [propertyType, setPropertyType] = useState<PropertyType | undefined>(
     (searchParams.get("propertyType") as PropertyType) || undefined
@@ -80,7 +79,7 @@ function FilterFields({ draft }: { draft: FilterDraft }) {
         placeholder="City"
         value={draft.city}
         onChange={(e) => draft.setCity(e.target.value)}
-        className="h-11"
+        className="h-11 bg-card"
       />
       <PropertyTypeFilter value={draft.propertyType} onChange={draft.setPropertyType} />
       <BedroomFilter value={draft.minBedrooms} onChange={draft.setMinBedrooms} />
@@ -107,6 +106,23 @@ export function PropertyFilters() {
   const searchParams = useSearchParams();
   const draft = useFilterDraft();
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+
+  const activeType = (searchParams.get("propertyType") as PropertyType | null) ?? undefined;
+  const activeCount = [
+    searchParams.get("city"),
+    searchParams.get("propertyType"),
+    searchParams.get("furnishingStatus"),
+    searchParams.get("minPrice"),
+    searchParams.get("maxPrice"),
+    searchParams.get("minBedrooms"),
+  ].filter(Boolean).length;
+
+  const selectQuickType = (type?: PropertyType) => {
+    draft.setPropertyType(type);
+    const query = buildSearchQuery(searchParams, { propertyType: type });
+    router.push(`${pathname}?${query}`);
+  };
 
   const applyFilters = () => {
     const query = buildSearchQuery(searchParams, {
@@ -127,20 +143,109 @@ export function PropertyFilters() {
     setSheetOpen(false);
   };
 
+  const quickTypes: Array<{ label: string; value?: PropertyType }> = [
+    { label: "All", value: undefined },
+    ...PROPERTY_TYPE_OPTIONS.map((opt) => ({
+      label: opt.label,
+      value: opt.value as PropertyType,
+    })),
+  ];
+
   return (
-    <>
-      {/* Desktop: inline filter bar */}
-      <div className="hidden flex-col gap-3 rounded-2xl border border-border bg-background-subtle p-4 sm:flex">
-        <FilterFields draft={draft} />
-        <div className="flex gap-2">
-          <Button type="button" onClick={applyFilters} className="bg-emerald text-white hover:bg-emerald-hover">
-            Apply filters
-          </Button>
-          <Button type="button" variant="outline" onClick={clearFilters}>
-            Clear all
+    <div className="flex flex-col gap-3">
+      {/* Interactive quick property-type pills + desktop filter toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-border/80 bg-card/90 p-1 shadow-xs backdrop-blur-sm">
+          {quickTypes.map((item) => {
+            const isActive = activeType === item.value;
+            return (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => selectQuickType(item.value)}
+                className={cn(
+                  "relative rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                  isActive ? "text-white" : "text-foreground-muted hover:text-navy"
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="browse-type-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-navy to-emerald shadow-xs"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Desktop expand toggle */}
+        <div className="hidden items-center gap-2 sm:flex">
+          {activeCount > 0 && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={clearFilters}
+              className="h-9 gap-1.5 text-xs text-foreground-muted hover:text-foreground"
+            >
+              <RotateCcw className="size-3.5" />
+              Reset
+            </Button>
+          )}
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setExpanded((v) => !v)}
+            className={cn(
+              "h-9 gap-2 rounded-xl border-border/90 bg-card/90 px-3.5 text-xs font-semibold backdrop-blur-sm transition-colors",
+              expanded && "border-emerald/50 bg-emerald/5 text-emerald"
+            )}
+          >
+            <SlidersHorizontal className="size-3.5" />
+            <span>More filters</span>
+            {activeCount > 0 && (
+              <span className="inline-flex size-4 items-center justify-center rounded-full bg-emerald text-[10px] font-bold text-white">
+                {activeCount}
+              </span>
+            )}
+            <ChevronDown
+              className={cn("size-3.5 transition-transform duration-200", expanded && "rotate-180")}
+            />
           </Button>
         </div>
       </div>
+
+      {/* Desktop: animated collapsible filter bar */}
+      <AnimatePresence initial={false}>
+        {expanded && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: DURATION.base, ease: EASE_PREMIUM }}
+            className="hidden overflow-hidden sm:block"
+          >
+            <div className="flex flex-col gap-3 rounded-[1.5rem] border-[4px] border-white bg-card/90 p-4 shadow-sm ring-1 ring-border/70 backdrop-blur-md">
+              <FilterFields draft={draft} />
+              <div className="flex gap-2">
+                <Button
+                  type="button"
+                  onClick={applyFilters}
+                  className="bg-emerald text-white hover:bg-emerald-hover"
+                >
+                  Apply filters
+                </Button>
+                <Button type="button" variant="outline" onClick={clearFilters}>
+                  Clear all
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Mobile: trigger + bottom sheet */}
       <div className="sm:hidden">
@@ -148,10 +253,15 @@ export function PropertyFilters() {
           type="button"
           variant="outline"
           onClick={() => setSheetOpen(true)}
-          className="flex w-full items-center justify-center gap-2"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-card/90"
         >
           <SlidersHorizontal size={16} />
-          Filters
+          <span>Filters</span>
+          {activeCount > 0 && (
+            <span className="inline-flex size-5 items-center justify-center rounded-full bg-emerald text-[11px] font-bold text-white">
+              {activeCount}
+            </span>
+          )}
         </Button>
 
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
@@ -177,6 +287,6 @@ export function PropertyFilters() {
           </SheetContent>
         </Sheet>
       </div>
-    </>
+    </div>
   );
 }

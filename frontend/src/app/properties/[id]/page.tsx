@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
+import { PageLoader } from "@/components/ui/page-loader";
 import { getProperty } from "@/services/propertyService";
 import { ApiError } from "@/lib/apiClient";
 import { PropertyDetailsContent } from "./PropertyDetailsContent";
@@ -60,7 +61,11 @@ export default function PropertyDetailsPage({
 }) {
   return (
     <Suspense
-      fallback={<Container className="py-16 text-sm text-foreground-muted">Loading...</Container>}
+      fallback={
+        <Container>
+          <PageLoader fullScreen label="Loading property details..." />
+        </Container>
+      }
     >
       <PropertyDetailsContent params={params} />
     </Suspense>

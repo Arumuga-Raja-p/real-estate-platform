@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Home, Info, KeyRound } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
@@ -17,6 +18,7 @@ const NAV_ICONS: Record<string, typeof Home> = {
 };
 
 export function Header() {
+  const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [scrollDirVisible, setScrollDirVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -132,9 +134,9 @@ export function Header() {
             <Image
               src="/logo.png"
               alt=""
-              width={40}
-              height={36}
-              className="h-7 w-auto transition-transform duration-300 group-hover:scale-105 sm:h-9"
+              width={52}
+              height={48}
+              className="h-9 w-auto transition-transform duration-300 group-hover:scale-105 sm:h-11"
               priority
             />
             <span className="text-sm tracking-tight sm:text-lg">
@@ -155,6 +157,16 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  onClick={(e) => {
+                    if (pathname === "/" && link.href.startsWith("/#")) {
+                      const target = document.getElementById(link.href.slice(2));
+                      if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: "smooth", block: "start" });
+                        window.history.replaceState(null, "", link.href);
+                      }
+                    }
+                  }}
                   onMouseEnter={() => setHoveredHref(link.href)}
                   onFocus={() => setHoveredHref(link.href)}
                   onBlur={() => setHoveredHref(null)}

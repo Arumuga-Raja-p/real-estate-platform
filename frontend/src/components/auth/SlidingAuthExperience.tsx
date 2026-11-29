@@ -5,9 +5,11 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff, Loader2, Lock, Mail, User } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail, User } from "lucide-react";
 import { motion } from "framer-motion";
 import { HomeBackground } from "@/components/home/HomeBackground";
+import { MorphingInfinity } from "@/components/ui/morphing-infinity";
+import { PageLoader } from "@/components/ui/page-loader";
 import { useAuth } from "@/hooks/useAuth";
 import { ApiError } from "@/lib/apiClient";
 import {
@@ -61,6 +63,7 @@ export function SlidingAuthExperience({ initialMode }: SlidingAuthExperienceProp
   const [registerError, setRegisterError] = useState<string | null>(null);
   const [loginShake, setLoginShake] = useState(0);
   const [registerShake, setRegisterShake] = useState(0);
+  const [isRedirecting, setIsRedirecting] = useState(false);
 
   const { login, register: registerUser } = useAuth();
   const router = useRouter();
@@ -82,6 +85,7 @@ export function SlidingAuthExperience({ initialMode }: SlidingAuthExperienceProp
     setLoginError(null);
     try {
       await login(values);
+      setIsRedirecting(true);
       router.push("/dashboard");
     } catch (err) {
       setLoginError(err instanceof ApiError ? err.message : "Something went wrong");
@@ -93,12 +97,22 @@ export function SlidingAuthExperience({ initialMode }: SlidingAuthExperienceProp
     setRegisterError(null);
     try {
       await registerUser(values);
+      setIsRedirecting(true);
       router.push("/dashboard");
     } catch (err) {
       setRegisterError(err instanceof ApiError ? err.message : "Something went wrong");
       setRegisterShake((s) => s + 1);
     }
   };
+
+  if (isRedirecting) {
+    return (
+      <div className="relative isolate flex min-h-screen items-center justify-center">
+        <HomeBackground />
+        <PageLoader label="Opening your dashboard..." />
+      </div>
+    );
+  }
 
   return (
     <div className="relative isolate">
@@ -183,7 +197,9 @@ export function SlidingAuthExperience({ initialMode }: SlidingAuthExperienceProp
                 disabled={loginForm.formState.isSubmitting}
                 className="auth-btn"
               >
-                {loginForm.formState.isSubmitting && <Loader2 className="size-4 animate-spin" />}
+                {loginForm.formState.isSubmitting && (
+                  <MorphingInfinity className="size-5 text-white" strokeWidth={2.3} />
+                )}
                 {loginForm.formState.isSubmitting ? "Logging in..." : "Login"}
               </button>
 
@@ -287,7 +303,9 @@ export function SlidingAuthExperience({ initialMode }: SlidingAuthExperienceProp
                 disabled={registerForm.formState.isSubmitting}
                 className="auth-btn"
               >
-                {registerForm.formState.isSubmitting && <Loader2 className="size-4 animate-spin" />}
+                {registerForm.formState.isSubmitting && (
+                  <MorphingInfinity className="size-5 text-white" strokeWidth={2.3} />
+                )}
                 {registerForm.formState.isSubmitting ? "Signing up..." : "Sign up"}
               </button>
 

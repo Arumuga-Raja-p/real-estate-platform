@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Container } from "@/components/layout/Container";
+import { PageLoader } from "@/components/ui/page-loader";
 import { useRequireAuth } from "@/hooks/useRequireAuth";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { DashboardLayout } from "@/components/dashboard/DashboardLayout";
@@ -42,7 +43,11 @@ export default function DashboardPage() {
   }, [accessToken]);
 
   if (isLoading || !user) {
-    return <Container className="py-16 text-sm text-foreground-muted">Loading...</Container>;
+    return (
+      <Container>
+        <PageLoader fullScreen label="Verifying your session..." />
+      </Container>
+    );
   }
 
   if (error) {
@@ -50,7 +55,11 @@ export default function DashboardPage() {
   }
 
   if (properties === null || received === null || sent === null) {
-    return <Container className="py-16 text-sm text-foreground-muted">Loading dashboard...</Container>;
+    return (
+      <Container>
+        <PageLoader fullScreen label="Loading your dashboard..." />
+      </Container>
+    );
   }
 
   return (
