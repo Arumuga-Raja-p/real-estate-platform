@@ -17,7 +17,7 @@ export function PropertyInquirySection({
 
   if (isLoading) return null;
 
-  if (!user) {
+  if (!user || !accessToken) {
     return (
       <p className="text-sm text-foreground-muted">
         <Link href="/login" className="font-medium text-emerald hover:underline">
@@ -29,13 +29,13 @@ export function PropertyInquirySection({
   }
 
   if (user.id === ownerId) {
-    return <OwnerInquiriesList propertyId={propertyId} accessToken={accessToken!} />;
+    return <OwnerInquiriesList propertyId={propertyId} accessToken={accessToken} />;
   }
 
   return (
     <div className="flex flex-col gap-3">
-      <InquiryForm propertyId={propertyId} accessToken={accessToken!} />
-      <RequestVisitModal propertyId={propertyId} accessToken={accessToken!} />
+      <InquiryForm propertyId={propertyId} accessToken={accessToken} />
+      <RequestVisitModal propertyId={propertyId} accessToken={accessToken} />
     </div>
   );
 }

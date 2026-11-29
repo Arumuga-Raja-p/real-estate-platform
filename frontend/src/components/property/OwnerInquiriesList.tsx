@@ -16,6 +16,7 @@ export function OwnerInquiriesList({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!accessToken) return;
     listPropertyInquiries(propertyId, accessToken)
       .then(({ inquiries }) => setInquiries(inquiries))
       .catch((err) => setError(err instanceof ApiError ? err.message : "Failed to load inquiries"));
