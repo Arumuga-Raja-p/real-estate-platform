@@ -35,16 +35,20 @@ export function AnimatedText({ text, className, delay = 0 }: AnimatedTextProps) 
       aria-label={text}
     >
       {words.map((word, i) => (
-        <motion.span
-          key={i}
-          variants={wordVariants}
-          transition={{ duration: DURATION.base, ease: EASE_PREMIUM }}
-          className="inline-block"
-          aria-hidden="true"
-        >
-          {word}
-          {i < words.length - 1 ? " " : ""}
-        </motion.span>
+        // The space is a sibling text node, not text inside the inline-block
+        // span - whitespace at the trailing edge of an inline-block can get
+        // collapsed by the browser, which silently ate the gap between words.
+        <span key={i}>
+          <motion.span
+            variants={wordVariants}
+            transition={{ duration: DURATION.base, ease: EASE_PREMIUM }}
+            className="inline-block"
+            aria-hidden="true"
+          >
+            {word}
+          </motion.span>
+          {i < words.length - 1 ? " " : ""}
+        </span>
       ))}
     </motion.span>
   );

@@ -56,7 +56,11 @@ export function InquiryForm({
         required
       />
       {error && <p className="text-sm text-error">{error}</p>}
-      <Button type="submit" disabled={isSubmitting} className="bg-emerald text-white hover:bg-emerald-hover">
+      <Button
+        type="submit"
+        disabled={isSubmitting}
+        className="h-12 bg-emerald text-base font-semibold text-white hover:bg-emerald-hover"
+      >
         {isSubmitting && <Loader2 className="size-4 animate-spin" />}
         {isSubmitting ? "Sending..." : "Contact owner"}
       </Button>

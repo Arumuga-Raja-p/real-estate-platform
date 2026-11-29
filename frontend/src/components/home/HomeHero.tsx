@@ -50,8 +50,8 @@ export function HomeHero() {
   };
 
   return (
-    <section ref={sectionRef} className="px-2 sm:px-3">
-      <div className="relative isolate overflow-hidden rounded-[2rem] shadow-2xl">
+    <section ref={sectionRef} className="-mt-18 px-2 sm:-mt-21 sm:px-3">
+      <div className="relative isolate flex min-h-[600px] flex-col overflow-hidden rounded-[2rem] shadow-2xl sm:min-h-[640px] lg:min-h-[clamp(580px,calc(100svh-6.5rem),690px)]">
         <div className="absolute inset-0 -z-10">
           <AnimatePresence mode="sync">
             <motion.div
@@ -76,7 +76,7 @@ export function HomeHero() {
         </div>
 
         {/* Trusted-by badge */}
-        <div className="absolute right-5 top-5 hidden items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 shadow-sm backdrop-blur sm:flex">
+        <div className="absolute right-5 top-6 hidden items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 shadow-sm backdrop-blur xl:flex">
           <div className="flex -space-x-2">
             {TESTIMONIAL_AVATARS.map((src, i) => (
               <div key={src} className="relative size-7 overflow-hidden rounded-full ring-2 ring-white">
@@ -91,24 +91,37 @@ export function HomeHero() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-8 px-6 pb-10 pt-16 sm:px-10 sm:pb-12 sm:pt-20 lg:px-14 lg:pb-14 lg:pt-24">
-          <div className="flex max-w-xl flex-col gap-5">
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-6 px-6 pb-24 pt-24 sm:px-8 sm:pb-24 sm:pt-24 lg:px-8">
+          <div className="flex max-w-2xl flex-col gap-4">
             <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold text-navy backdrop-blur">
               <Home size={13} />
               Buy &middot; Rent &middot; List
             </span>
 
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              <AnimatedText text="Discover spaces that" className="block" />
+              <AnimatedText text="Discover spaces that" className="block sm:whitespace-nowrap" />
               <span className="block">
                 feel like{" "}
-                <span className="bg-gradient-to-r from-emerald to-gold bg-clip-text text-transparent underline decoration-gold decoration-4 underline-offset-8">
-                  Home
+                <span className="relative inline-block">
+                  <span className="bg-gradient-to-r from-emerald to-gold bg-clip-text text-transparent">
+                    Home
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 180 14"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute -bottom-1.5 left-0 h-3.5 w-full text-gold"
+                  >
+                    <path
+                      d="M 2 12 Q 90 1 178 10.5 Q 90 9 2 12 Z"
+                      fill="currentColor"
+                    />
+                  </svg>
                 </span>
               </span>
             </h1>
 
-            <p className="max-w-md text-base text-white/85 sm:text-lg">
+            <p className="max-w-lg text-sm text-white/85 sm:text-base">
               Find handpicked properties for rent or sale that match your lifestyle and budget -
               straight from the owner, zero brokerage.
             </p>
@@ -117,31 +130,31 @@ export function HomeHero() {
           {/* Search pill */}
           <form
             onSubmit={handleSubmit}
-            className="mt-4 flex w-full max-w-4xl flex-col gap-2 rounded-2xl bg-white p-2 shadow-2xl sm:flex-row sm:items-center sm:gap-0 sm:rounded-full sm:p-2"
+            className="mt-2 flex w-full max-w-2xl flex-col gap-1.5 rounded-2xl bg-white p-1.5 shadow-2xl sm:flex-row sm:items-center sm:gap-0 sm:rounded-full sm:p-1.5"
           >
-            <label className="flex flex-1 items-center gap-2 rounded-xl px-4 py-2.5 sm:border-r sm:border-border">
-              <MapPin size={16} className="shrink-0 text-emerald" />
+            <label className="flex flex-1 items-center gap-2 rounded-xl px-3.5 py-1.5 sm:rounded-none sm:border-r sm:border-border">
+              <MapPin size={15} className="shrink-0 text-emerald" />
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-[11px] font-medium text-foreground-muted">Location</span>
+                <span className="text-[10px] font-medium leading-tight text-foreground-muted">Location</span>
                 <input
                   aria-label="City"
                   placeholder="e.g. Chennai"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full truncate bg-transparent text-sm font-medium text-foreground outline-none placeholder:text-foreground-muted placeholder:font-normal"
+                  className="h-4.5 w-full truncate bg-transparent text-[13px] font-medium leading-4 text-foreground outline-none placeholder:text-foreground-muted placeholder:font-normal"
                 />
               </span>
             </label>
 
-            <label className="flex flex-1 items-center gap-2 rounded-xl px-4 py-2.5 sm:border-r sm:border-border">
-              <Building2 size={16} className="shrink-0 text-emerald" />
+            <label className="flex flex-1 items-center gap-2 rounded-xl px-3.5 py-1.5 sm:rounded-none sm:border-r sm:border-border">
+              <Building2 size={15} className="shrink-0 text-emerald" />
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-[11px] font-medium text-foreground-muted">Property type</span>
+                <span className="text-[10px] font-medium leading-tight text-foreground-muted">Property type</span>
                 <select
                   aria-label="Property type"
                   value={propertyType}
                   onChange={(e) => setPropertyType(e.target.value as PropertyType | "ALL")}
-                  className="w-full truncate bg-transparent text-sm font-medium text-foreground outline-none"
+                  className="h-4.5 w-full truncate bg-transparent text-[13px] font-medium leading-4 text-foreground outline-none"
                 >
                   <option value="ALL">Any type</option>
                   {PROPERTY_TYPE_OPTIONS.map((o) => (
@@ -153,15 +166,15 @@ export function HomeHero() {
               </span>
             </label>
 
-            <label className="flex flex-1 items-center gap-2 rounded-xl px-4 py-2.5">
-              <IndianRupee size={16} className="shrink-0 text-emerald" />
+            <label className="flex flex-1 items-center gap-2 rounded-xl px-3.5 py-1.5 sm:rounded-none">
+              <IndianRupee size={15} className="shrink-0 text-emerald" />
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-[11px] font-medium text-foreground-muted">Price range</span>
+                <span className="text-[10px] font-medium leading-tight text-foreground-muted">Price range</span>
                 <select
                   aria-label="Price range"
                   value={priceRangeIndex}
                   onChange={(e) => setPriceRangeIndex(Number(e.target.value))}
-                  className="w-full truncate bg-transparent text-sm font-medium text-foreground outline-none"
+                  className="h-4.5 w-full truncate bg-transparent text-[13px] font-medium leading-4 text-foreground outline-none"
                 >
                   {PRICE_RANGES.map((range, i) => (
                     <option key={range.label} value={i}>
@@ -174,9 +187,9 @@ export function HomeHero() {
 
             <button
               type="submit"
-              className="flex h-12 items-center justify-center gap-2 rounded-full bg-emerald px-6 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-emerald-hover hover:shadow-md active:translate-y-0"
+              className="flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald px-5 text-xs font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-emerald-hover hover:shadow-md active:translate-y-0 sm:text-sm"
             >
-              <Search size={16} />
+              <Search size={15} />
               Search
             </button>
           </form>

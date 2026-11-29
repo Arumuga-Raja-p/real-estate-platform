@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal } from "@/components/motion/Reveal";
+import { SectionHeading } from "@/components/motion/SectionHeading";
 import { TESTIMONIAL_AVATARS } from "@/lib/images";
 
 // Illustrative testimonials - no backend endpoint for reviews exists.
@@ -38,9 +39,7 @@ export function Testimonials() {
   return (
     <Reveal>
       <div className="flex flex-col items-center gap-8">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">What our users say</h2>
-        </div>
+        <SectionHeading title="What our users say" align="center" />
 
         <div className="relative flex w-full max-w-2xl items-center gap-4">
           <button

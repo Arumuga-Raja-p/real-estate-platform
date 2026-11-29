@@ -56,7 +56,7 @@ export function RequestVisitModal({ propertyId, accessToken }: { propertyId: str
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <Button variant="outline" className="w-full">
+          <Button variant="outline" className="h-12 w-full text-base font-semibold">
             <CalendarCheck className="size-4" />
             Request a visit
           </Button>

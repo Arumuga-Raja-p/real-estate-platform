@@ -1,6 +1,7 @@
 import { Search, MessageCircle, CalendarCheck, KeyRound } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { StaggerGroup } from "@/components/motion/StaggerGroup";
+import { SectionHeading } from "@/components/motion/SectionHeading";
 
 const STEPS = [
   { icon: Search, title: "Search", description: "Filter by city, budget, type, and bedrooms to find the right fit." },
@@ -21,10 +22,7 @@ export function HowItWorks() {
   return (
     <Reveal>
       <div className="flex flex-col gap-10">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">How it works</h2>
-          <p className="mt-1 text-sm text-foreground-muted">From search to move-in, in four simple steps.</p>
-        </div>
+        <SectionHeading title="How it works" description="From search to move-in, in four simple steps." align="center" />
         <StaggerGroup className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, i) => {
             const Icon = step.icon;
