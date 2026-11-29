@@ -393,7 +393,7 @@ export function WhyChooseUs() {
 
   return (
     <Reveal>
-      <div className="flex flex-col gap-10">
+      <div id="why-choose-us" className="flex flex-col gap-10 scroll-mt-28">
         <SectionHeading
           title="Why choose us"
           description="No brokers. No hidden fees. Just owners and buyers."

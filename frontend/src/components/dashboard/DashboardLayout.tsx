@@ -11,9 +11,9 @@ export function DashboardLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-6 sm:flex-row">
+    <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
       <DashboardSidebar active={activeSection} onChange={onSectionChange} />
-      <div className="flex-1">{children}</div>
+      <div className="min-w-0 flex-1 rounded-2xl border border-border bg-card p-5">{children}</div>
     </div>
   );
 }

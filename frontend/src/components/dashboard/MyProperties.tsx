@@ -1,5 +1,8 @@
+"use client";
+
 import { MyPropertyCard } from "@/components/dashboard/MyPropertyCard";
 import { EmptyDashboardState } from "@/components/dashboard/EmptyDashboardState";
+import { useCreatePropertyModal } from "@/components/property/CreatePropertyModal";
 import type { Property } from "@/types/property";
 
 export function MyProperties({
@@ -11,12 +14,14 @@ export function MyProperties({
   accessToken: string;
   onDeleted: (id: string) => void;
 }) {
+  const { openModal } = useCreatePropertyModal();
+
   if (properties.length === 0) {
     return (
       <EmptyDashboardState
         title="You haven't listed any properties yet"
         description="Create your first listing to start reaching buyers."
-        actionHref="/create-property"
+        onAction={openModal}
         actionLabel="List a property"
       />
     );

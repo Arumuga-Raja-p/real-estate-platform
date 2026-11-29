@@ -12,6 +12,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
+import { useCreatePropertyModal } from "@/components/property/CreatePropertyModal";
 import { cn } from "@/lib/utils";
 import type { NavLink } from "@/types/nav";
 import type { LucideIcon } from "lucide-react";
@@ -45,6 +46,7 @@ function DockItem({
 function DockContent({ onMore, open }: { onMore: () => void; open: boolean }) {
   const pathname = usePathname();
   const { user } = useAuth();
+  const { openModal } = useCreatePropertyModal();
 
   return (
     <div className="relative flex items-end justify-between rounded-full bg-navy px-1 pt-2 pb-1.5 shadow-[0_12px_28px_rgba(23,43,77,0.35)]">
@@ -57,13 +59,14 @@ function DockContent({ onMore, open }: { onMore: () => void; open: boolean }) {
       />
 
       <div className="flex flex-1 justify-center">
-        <Link
-          href="/create-property"
+        <button
+          type="button"
+          onClick={openModal}
           aria-label="Post a property"
-          className="-mt-7 flex size-12 items-center justify-center rounded-full bg-gold text-navy shadow-[0_6px_16px_rgba(214,168,95,0.5)] ring-4 ring-white/90 transition-transform active:scale-95"
+          className="-mt-7 flex size-12 cursor-pointer items-center justify-center rounded-full bg-gold text-navy shadow-[0_6px_16px_rgba(214,168,95,0.5)] ring-4 ring-white/90 transition-transform active:scale-95"
         >
           <Plus size={22} strokeWidth={2.5} />
-        </Link>
+        </button>
       </div>
 
       {user ? (
@@ -100,13 +103,13 @@ function DockFallback({ onMore }: { onMore: () => void }) {
       <DockItem href="/" icon={Home} label="Home" active={false} />
       <DockItem href="/properties" icon={Building2} label="Properties" active={false} />
       <div className="flex flex-1 justify-center">
-        <Link
-          href="/create-property"
+        <button
+          type="button"
           aria-label="Post a property"
-          className="-mt-7 flex size-12 items-center justify-center rounded-full bg-gold text-navy shadow-[0_6px_16px_rgba(214,168,95,0.5)] ring-4 ring-white/90 transition-transform active:scale-95"
+          className="-mt-7 flex size-12 items-center justify-center rounded-full bg-gold text-navy shadow-[0_6px_16px_rgba(214,168,95,0.5)] ring-4 ring-white/90"
         >
           <Plus size={22} strokeWidth={2.5} />
-        </Link>
+        </button>
       </div>
       <DockItem href="/login" icon={LogIn} label="Log in" active={false} />
       <button

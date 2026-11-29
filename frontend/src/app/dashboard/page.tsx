@@ -8,6 +8,8 @@ import { DashboardLayout } from "@/components/dashboard/DashboardLayout";
 import { DashboardStats } from "@/components/dashboard/DashboardStats";
 import { MyProperties } from "@/components/dashboard/MyProperties";
 import { MyInquiries } from "@/components/dashboard/MyInquiries";
+import { FavoritesSection } from "@/components/dashboard/FavoritesSection";
+import { ProfileSection } from "@/components/dashboard/ProfileSection";
 import type { DashboardSection } from "@/components/dashboard/DashboardSidebar";
 import { listMyProperties } from "@/services/propertyService";
 import { listMyInquiries, listReceivedInquiries } from "@/services/inquiryService";
@@ -68,8 +70,12 @@ export default function DashboardPage() {
               accessToken={accessToken!}
               onDeleted={(id) => setProperties((prev) => prev!.filter((p) => p.id !== id))}
             />
-          ) : (
+          ) : section === "favorites" ? (
+            <FavoritesSection />
+          ) : section === "inquiries" ? (
             <MyInquiries received={received} sent={sent} />
+          ) : (
+            <ProfileSection user={user} />
           )}
         </DashboardLayout>
       </div>

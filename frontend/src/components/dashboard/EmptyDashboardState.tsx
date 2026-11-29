@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { Inbox } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 export function EmptyDashboardState({
   title,
   description,
   actionHref,
+  onAction,
   actionLabel,
 }: {
   title: string;
   description: string;
   actionHref?: string;
+  onAction?: () => void;
   actionLabel?: string;
 }) {
   return (
@@ -20,10 +22,17 @@ export function EmptyDashboardState({
       </div>
       <p className="font-medium text-foreground">{title}</p>
       <p className="max-w-sm text-sm text-foreground-muted">{description}</p>
-      {actionHref && actionLabel && (
-        <Link href={actionHref} className={buttonVariants({ size: "sm", className: "bg-emerald text-white hover:bg-emerald-hover" })}>
+      {onAction && actionLabel ? (
+        <Button type="button" size="sm" onClick={onAction} className="bg-emerald text-white hover:bg-emerald-hover">
           {actionLabel}
-        </Link>
+        </Button>
+      ) : (
+        actionHref &&
+        actionLabel && (
+          <Link href={actionHref} className={buttonVariants({ size: "sm", className: "bg-emerald text-white hover:bg-emerald-hover" })}>
+            {actionLabel}
+          </Link>
+        )
       )}
     </div>
   );

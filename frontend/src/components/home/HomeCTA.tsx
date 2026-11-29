@@ -1,13 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, Clock, IndianRupee, Sparkles } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/motion/SectionHeading";
 import { LiquidMetalBorder } from "@/components/ui/liquid-metal-button";
+import { useCreatePropertyModal } from "@/components/property/CreatePropertyModal";
 import { CTA_BACKGROUND } from "@/lib/images";
 import { DURATION, EASE_PREMIUM } from "@/lib/motion";
 
@@ -17,6 +17,7 @@ export function HomeCTA() {
   const cardRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(cardRef, { margin: "-10% 0px -10% 0px" });
   const reduceMotion = useReducedMotion();
+  const { openModal } = useCreatePropertyModal();
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = cardRef.current;
@@ -165,9 +166,10 @@ export function HomeCTA() {
                 />
               )}
 
-              <Link
-                href="/create-property"
-                className="group relative inline-flex h-13 items-center justify-center gap-2.5 overflow-hidden rounded-2xl border border-[#f5d89a]/70 bg-gradient-to-b from-[#f0ca86] via-gold to-[#c49241] px-9 text-base font-bold text-navy shadow-[0_6px_0_#8f6523,0_14px_28px_rgba(0,0,0,0.35)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_8px_0_#8f6523,0_18px_36px_rgba(214,168,95,0.4)] active:translate-y-1 active:shadow-[0_2px_0_#8f6523,0_6px_12px_rgba(0,0,0,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              <button
+                type="button"
+                onClick={openModal}
+                className="group relative inline-flex h-13 cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-2xl border border-[#f5d89a]/70 bg-gradient-to-b from-[#f0ca86] via-gold to-[#c49241] px-9 text-base font-bold text-navy shadow-[0_6px_0_#8f6523,0_14px_28px_rgba(0,0,0,0.35)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_8px_0_#8f6523,0_18px_36px_rgba(214,168,95,0.4)] active:translate-y-1 active:shadow-[0_2px_0_#8f6523,0_6px_12px_rgba(0,0,0,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
               >
                 {/* Sweeping specular shimmer */}
                 {isInView && !reduceMotion && (
@@ -182,7 +184,7 @@ export function HomeCTA() {
                 <Sparkles size={17} className="relative z-10 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
                 <span className="relative z-10">Post Free</span>
                 <ArrowRight size={17} className="relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              </button>
             </div>
 
             <ul className="mt-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/75">
