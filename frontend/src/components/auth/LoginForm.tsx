@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
+import { ArrowRight, Loader2, Mail } from "lucide-react";
 import { motion } from "framer-motion";
 import { FormField } from "@/components/auth/FormField";
 import { PasswordInput } from "@/components/auth/PasswordInput";
@@ -55,13 +55,16 @@ export function LoginForm() {
       <FormField
         label="Email"
         type="email"
+        placeholder="you@example.com"
         autoComplete="email"
+        icon={<Mail className="size-4" />}
         error={errors.email?.message}
         {...register("email")}
       />
 
       <PasswordInput
         label="Password"
+        placeholder="Enter your password"
         autoComplete="current-password"
         error={errors.password?.message}
         {...register("password")}
@@ -70,10 +73,13 @@ export function LoginForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="mt-2 h-11 bg-emerald text-white hover:bg-emerald-hover"
+        className="group mt-1 h-11 rounded-xl bg-emerald text-white shadow-[0_10px_24px_-10px_rgba(15,118,110,0.6)] transition-all hover:bg-emerald-hover"
       >
         {isSubmitting && <Loader2 className="size-4 animate-spin" />}
-        {isSubmitting ? "Logging in..." : "Log in"}
+        <span>{isSubmitting ? "Logging in..." : "Log in"}</span>
+        {!isSubmitting && (
+          <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+        )}
       </Button>
 
       <p className="text-center text-sm text-foreground-muted">

@@ -32,7 +32,7 @@ export function SmoothScroll() {
         return;
       }
 
-      currentY += diff * 0.055;
+      currentY += diff * 0.11;
       window.scrollTo({ top: currentY, behavior: "instant" as ScrollBehavior });
       rafId = window.requestAnimationFrame(tick);
     };
@@ -56,8 +56,8 @@ export function SmoothScroll() {
         targetY = window.scrollY;
       }
 
-      // Slightly dampen wheel delta for a calmer, slower scroll feel
-      targetY = clamp(targetY + e.deltaY * 0.62);
+      // Balanced wheel delta for a responsive, medium-speed smooth scroll
+      targetY = clamp(targetY + e.deltaY * 0.9);
 
       if (!isTicking) {
         isTicking = true;

@@ -694,7 +694,7 @@ export function BentoFeatures({
     <section
       ref={ref}
       data-inview={inView}
-      className={cn("bf-root relative w-full bg-background px-4 py-12 text-foreground sm:px-6 sm:py-16", className)}
+      className={cn("bf-root relative w-full px-4 py-12 text-foreground sm:px-6 sm:py-16", className)}
       style={{ ["--bf-accent" as string]: accent, ...style }}
       {...props}
     >
@@ -703,7 +703,7 @@ export function BentoFeatures({
         ref={frameRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative mx-auto max-w-[1040px] overflow-hidden rounded-[2.25rem] border border-border/70 bg-muted/50 px-4 pb-4 pt-10 shadow-[inset_0_1px_0_rgba(255,255,255,.05)] sm:px-9 sm:pb-9 sm:pt-14"
+        className="relative mx-auto max-w-[1040px] overflow-hidden rounded-[2.25rem] border-[6px] border-white bg-muted/75 p-4 shadow-[0_18px_48px_-18px_rgba(23,59,101,0.16),inset_0_1px_0_rgba(255,255,255,0.6)] ring-1 ring-border/60 sm:border-8 sm:p-5"
       >
         <div
           aria-hidden
