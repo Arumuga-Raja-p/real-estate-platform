@@ -9,10 +9,12 @@ import { PlatformFeatures } from "@/components/home/PlatformFeatures";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { HomeCTA } from "@/components/home/HomeCTA";
 import { Testimonials } from "@/components/home/Testimonials";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
 export default function Home() {
   return (
     <>
+      <SmoothScroll />
       <HomeHero />
       <Container className="flex flex-col gap-20 pb-16 sm:gap-24 sm:pb-20">
         <div className="relative z-10 mt-6 sm:-mt-18">

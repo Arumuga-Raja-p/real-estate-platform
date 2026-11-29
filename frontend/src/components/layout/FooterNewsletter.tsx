@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, BellRing, Check, CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { LiquidMetalBorder } from "@/components/ui/liquid-metal-button";
 import { cn } from "@/lib/utils";
 
 const ALERT_TOPICS = ["Buy", "Rent", "Price Drops"] as const;
@@ -28,7 +29,9 @@ export function FooterNewsletter() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/80 bg-white p-5 text-navy shadow-[0_20px_50px_rgba(7,18,38,0.32)]">
+    <div className="relative self-start rounded-2xl p-[2px] shadow-[0_20px_50px_rgba(7,18,38,0.32)]">
+      <LiquidMetalBorder className="rounded-2xl" speed={0.45} />
+      <div className="relative z-[1] overflow-hidden rounded-[calc(1rem-2px)] bg-white p-5 text-navy">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="flex size-7 items-center justify-center rounded-lg bg-gold/20 text-navy">
@@ -126,6 +129,7 @@ export function FooterNewsletter() {
           </motion.form>
         )}
       </AnimatePresence>
+      </div>
     </div>
   );
 }

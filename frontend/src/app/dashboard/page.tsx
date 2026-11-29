@@ -61,14 +61,25 @@ export default function DashboardPage() {
         activeProperties={properties.filter((p) => p.status === "ACTIVE").length}
         receivedCount={received.length}
         sentCount={sent.length}
+        onSelectSection={setSection}
       />
       <div className="mt-6">
-        <DashboardLayout activeSection={section} onSectionChange={setSection}>
+        <DashboardLayout
+          activeSection={section}
+          onSectionChange={setSection}
+          propertyCount={properties.length}
+          inquiryCount={received.length + sent.length}
+        >
           {section === "properties" ? (
             <MyProperties
               properties={properties}
               accessToken={accessToken!}
               onDeleted={(id) => setProperties((prev) => prev!.filter((p) => p.id !== id))}
+              onUpdated={(updated) =>
+                setProperties((prev) =>
+                  prev!.map((p) => (p.id === updated.id ? updated : p))
+                )
+              }
             />
           ) : section === "favorites" ? (
             <FavoritesSection />
