@@ -23,7 +23,7 @@ const EXPLORE_LINKS = [
 
 const COMPANY_LINKS = [
   { label: "About us", href: "/#why-choose-us" },
-  { label: "Privacy policy", href: "/privacy" },
+  { label: "Privacy policy", href: "/" },
 ];
 
 const TRENDING_CITIES = ["Chennai", "Bengaluru", "Mumbai", "Hyderabad", "Delhi"] as const;

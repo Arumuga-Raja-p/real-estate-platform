@@ -23,13 +23,24 @@ export function EmptyDashboardState({
       <p className="font-medium text-foreground">{title}</p>
       <p className="max-w-sm text-sm text-foreground-muted">{description}</p>
       {onAction && actionLabel ? (
-        <Button type="button" size="sm" onClick={onAction} className="bg-emerald text-white hover:bg-emerald-hover">
+        <Button
+          type="button"
+          size="lg"
+          onClick={onAction}
+          className="mt-1 h-11 bg-emerald px-6 text-sm font-semibold text-white hover:bg-emerald-hover"
+        >
           {actionLabel}
         </Button>
       ) : (
         actionHref &&
         actionLabel && (
-          <Link href={actionHref} className={buttonVariants({ size: "sm", className: "bg-emerald text-white hover:bg-emerald-hover" })}>
+          <Link
+            href={actionHref}
+            className={buttonVariants({
+              size: "lg",
+              className: "mt-1 h-11 bg-emerald px-6 text-sm font-semibold text-white hover:bg-emerald-hover",
+            })}
+          >
             {actionLabel}
           </Link>
         )

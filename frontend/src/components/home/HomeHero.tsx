@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -33,6 +39,7 @@ import {
 } from "framer-motion";
 import { AnimatedText } from "@/components/motion/AnimatedText";
 import { CountUp } from "@/components/motion/CountUp";
+import Particles from "@/components/ui/particles";
 import { LiquidMetalBorder } from "@/components/ui/liquid-metal-button";
 import {
   DropdownMenu,
@@ -137,12 +144,14 @@ function HeroFilterDropdown({
       <DropdownMenuTrigger
         className={cn(
           "group flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left outline-none transition-colors hover:bg-background-subtle/70 sm:flex-1 sm:rounded-full sm:px-3.5 sm:py-1.5",
-          className
+          className,
         )}
       >
         <Icon size={15} className="shrink-0 text-emerald" />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[10px] font-medium leading-tight text-foreground-muted">{label}</span>
+          <span className="text-[10px] font-medium leading-tight text-foreground-muted">
+            {label}
+          </span>
           <span className="truncate text-[13px] font-medium leading-4 text-foreground">
             {valueLabel}
           </span>
@@ -165,7 +174,9 @@ function HeroFilterDropdown({
               onClick={() => onSelect(opt.value)}
               className={cn(
                 "flex cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-[13px] transition-colors focus:bg-emerald/10 focus:text-emerald",
-                active ? "bg-emerald/10 font-semibold text-emerald" : "font-medium text-foreground"
+                active
+                  ? "bg-emerald/10 font-semibold text-emerald"
+                  : "font-medium text-foreground",
               )}
             >
               <span>{opt.label}</span>
@@ -206,7 +217,10 @@ export function HomeHero() {
 
   useEffect(() => {
     if (!isInView) return;
-    const id = setInterval(() => setSlideIndex((i) => (i + 1) % SHOWCASE_SLIDES.length), 5500);
+    const id = setInterval(
+      () => setSlideIndex((i) => (i + 1) % SHOWCASE_SLIDES.length),
+      5500,
+    );
     return () => clearInterval(id);
   }, [isInView]);
 
@@ -214,8 +228,12 @@ export function HomeHero() {
     if (reduceMotion || e.pointerType === "touch") return;
     const rect = stageRef.current?.getBoundingClientRect();
     if (!rect) return;
-    pointerX.set(Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)));
-    pointerY.set(Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)));
+    pointerX.set(
+      Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
+    );
+    pointerY.set(
+      Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)),
+    );
   };
 
   const handleStageLeave = () => {
@@ -247,6 +265,22 @@ export function HomeHero() {
           onPointerLeave={handleStageLeave}
           className="relative z-[1] isolate flex min-h-[600px] flex-col overflow-hidden rounded-[calc(2rem-2px)] bg-gradient-to-br from-[#0e2644] via-navy to-[#0c4a46] sm:min-h-[660px] lg:min-h-[clamp(610px,calc(100svh-5.5rem),730px)]"
         >
+          {/* Interactive Particles WebGL background in light project colors */}
+          <div className="pointer-events-none absolute inset-0 -z-10">
+            <Particles
+              particleColors={["#34d399", "#6ee7b7", "#d6a85f", "#f3d9a4", "#ffffff"]}
+              particleCount={180}
+              particleSpread={10}
+              speed={0.12}
+              particleBaseSize={95}
+              glow={0.6}
+              twinkle={0.35}
+              moveParticlesOnHover
+              hoverEffect="parallax"
+              opacity={0.85}
+            />
+          </div>
+
           {/* Architectural wireframe grid + ambient glow */}
           <div
             aria-hidden="true"
@@ -294,7 +328,10 @@ export function HomeHero() {
               </div>
 
               <h1 className="text-[2.1rem] leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
-                <AnimatedText text="Discover spaces that" className="block sm:whitespace-nowrap" />
+                <AnimatedText
+                  text="Discover spaces that"
+                  className="block sm:whitespace-nowrap"
+                />
                 <span className="block">
                   feel like{" "}
                   <span className="relative inline-block">
@@ -307,15 +344,18 @@ export function HomeHero() {
                       preserveAspectRatio="none"
                       className="pointer-events-none absolute -bottom-1.5 left-0 h-3.5 w-full text-gold"
                     >
-                      <path d="M 2 12 Q 90 1 178 10.5 Q 90 9 2 12 Z" fill="currentColor" />
+                      <path
+                        d="M 2 12 Q 90 1 178 10.5 Q 90 9 2 12 Z"
+                        fill="currentColor"
+                      />
                     </svg>
                   </span>
                 </span>
               </h1>
 
               <p className="max-w-lg text-sm leading-relaxed text-white/80 sm:text-base">
-                Explore architectural homes, villas, and commercial spaces — connect directly with
-                verified owners with zero middlemen.
+                Explore architectural homes, villas, and commercial spaces —
+                connect directly with verified owners with zero middlemen.
               </p>
 
               {/* Intent Switcher + Search Pill */}
@@ -331,13 +371,19 @@ export function HomeHero() {
                         onClick={() => setIntent(tab.id)}
                         className={cn(
                           "relative flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors",
-                          active ? "text-navy" : "text-white/80 hover:text-white"
+                          active
+                            ? "text-navy"
+                            : "text-white/80 hover:text-white",
                         )}
                       >
                         {active && (
                           <motion.span
                             layoutId="hero-intent-pill"
-                            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                            transition={{
+                              type: "spring",
+                              stiffness: 420,
+                              damping: 32,
+                            }}
                             className="absolute inset-0 rounded-full bg-white shadow-sm"
                           />
                         )}
@@ -374,12 +420,15 @@ export function HomeHero() {
                     icon={Building2}
                     label="Property type"
                     valueLabel={
-                      PROPERTY_TYPE_ITEMS.find((item) => item.value === propertyType)?.label ??
-                      "Any type"
+                      PROPERTY_TYPE_ITEMS.find(
+                        (item) => item.value === propertyType,
+                      )?.label ?? "Any type"
                     }
                     options={PROPERTY_TYPE_ITEMS}
                     selectedValue={propertyType}
-                    onSelect={(val) => setPropertyType(val as PropertyType | "ALL")}
+                    onSelect={(val) =>
+                      setPropertyType(val as PropertyType | "ALL")
+                    }
                     className="col-span-1 border-r border-border/70 sm:rounded-none sm:border-border"
                   />
 
@@ -413,7 +462,9 @@ export function HomeHero() {
                   <dd className="text-xl font-bold text-white sm:text-2xl">
                     <CountUp to={50000} suffix="+" />
                   </dd>
-                  <p className="text-xs text-white/70 sm:text-sm">Properties listed</p>
+                  <p className="text-xs text-white/70 sm:text-sm">
+                    Properties listed
+                  </p>
                 </div>
                 <div className="px-2 sm:px-0">
                   <dt className="sr-only">Brokerage</dt>
@@ -427,7 +478,9 @@ export function HomeHero() {
                   <dd className="text-xl font-bold text-white sm:text-2xl">
                     <CountUp to={10000} suffix="+" />
                   </dd>
-                  <p className="text-xs text-white/70 sm:text-sm">Verified owners</p>
+                  <p className="text-xs text-white/70 sm:text-sm">
+                    Verified owners
+                  </p>
                 </div>
               </dl>
             </div>
@@ -442,7 +495,9 @@ export function HomeHero() {
                 <div className="mb-2.5 flex items-center justify-between gap-2 px-1 text-[11px] font-medium text-white/80">
                   <span className="inline-flex items-center gap-1.5">
                     <Compass className="size-3.5 text-gold" />
-                    <span className="font-mono tracking-tight">{activeSlide.coords}</span>
+                    <span className="font-mono tracking-tight">
+                      {activeSlide.coords}
+                    </span>
                   </span>
 
                   {/* Day / Twilight Lighting Switcher */}
@@ -484,7 +539,9 @@ export function HomeHero() {
                         sizes="(min-width: 1024px) 460px, 100vw"
                         className={cn(
                           "object-cover transition-all duration-700",
-                          twilightMode ? "brightness-90 contrast-105 saturate-110" : "brightness-105"
+                          twilightMode
+                            ? "brightness-90 contrast-105 saturate-110"
+                            : "brightness-105",
                         )}
                       />
                     </motion.div>
@@ -496,7 +553,7 @@ export function HomeHero() {
                       "pointer-events-none absolute inset-0 transition-opacity duration-700",
                       twilightMode
                         ? "bg-gradient-to-t from-navy/90 via-navy/25 to-amber-500/10"
-                        : "bg-gradient-to-t from-navy/75 via-transparent to-transparent"
+                        : "bg-gradient-to-t from-navy/75 via-transparent to-transparent",
                     )}
                   />
 
@@ -522,7 +579,7 @@ export function HomeHero() {
                           <span
                             className={cn(
                               "relative size-2.5 rounded-full transition-colors",
-                              isOpen ? "bg-gold" : "bg-emerald-300"
+                              isOpen ? "bg-gold" : "bg-emerald-300",
                             )}
                           />
                         </button>
@@ -556,11 +613,17 @@ export function HomeHero() {
                       <span className="inline-block rounded-full bg-emerald/80 px-2 py-0.5 text-[10px] font-semibold text-white">
                         {activeSlide.tag}
                       </span>
-                      <p className="mt-1 truncate text-sm font-semibold">{activeSlide.title}</p>
-                      <p className="truncate text-[11px] text-white/75">{activeSlide.location}</p>
+                      <p className="mt-1 truncate text-sm font-semibold">
+                        {activeSlide.title}
+                      </p>
+                      <p className="truncate text-[11px] text-white/75">
+                        {activeSlide.location}
+                      </p>
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-1">
-                      <span className="text-sm font-bold text-gold">{activeSlide.price}</span>
+                      <span className="text-sm font-bold text-gold">
+                        {activeSlide.price}
+                      </span>
                       <Link
                         href="/properties"
                         className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-emerald-300 hover:underline"
@@ -582,7 +645,9 @@ export function HomeHero() {
                         aria-label={`Preview ${s.title}`}
                         className={cn(
                           "h-1.5 cursor-pointer rounded-full transition-all duration-300",
-                          idx === slideIndex ? "w-7 bg-gold" : "w-2 bg-white/30 hover:bg-white/55"
+                          idx === slideIndex
+                            ? "w-7 bg-gold"
+                            : "w-2 bg-white/30 hover:bg-white/55",
                         )}
                       />
                     ))}
@@ -596,11 +661,19 @@ export function HomeHero() {
                           key={src}
                           className="relative size-6 overflow-hidden rounded-full ring-2 ring-navy"
                         >
-                          <Image src={src} alt="" fill sizes="24px" className="object-cover" />
+                          <Image
+                            src={src}
+                            alt=""
+                            fill
+                            sizes="24px"
+                            className="object-cover"
+                          />
                         </div>
                       ))}
                     </div>
-                    <span className="text-[11px] font-medium text-white/80">10k+ owners</span>
+                    <span className="text-[11px] font-medium text-white/80">
+                      10k+ owners
+                    </span>
                   </div>
                 </div>
               </motion.div>

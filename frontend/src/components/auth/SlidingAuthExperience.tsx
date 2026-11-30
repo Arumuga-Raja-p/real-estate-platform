@@ -30,22 +30,46 @@ function SocialPlatforms({ prefix }: { prefix: string }) {
     <>
       <p className="auth-social-text">{prefix}</p>
       <div className="auth-social-media">
-        <button type="button" className="auth-social-icon" aria-label="Continue with Facebook">
+        <button
+          type="button"
+          data-brand="facebook"
+          className="auth-social-icon"
+          aria-label="Continue with Facebook"
+        >
+          <span className="auth-social-tooltip">Facebook</span>
           <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
             <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V5a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3h2.6v8h3.4Z" />
           </svg>
         </button>
-        <button type="button" className="auth-social-icon" aria-label="Continue with X">
+        <button
+          type="button"
+          data-brand="x"
+          className="auth-social-icon"
+          aria-label="Continue with X"
+        >
+          <span className="auth-social-tooltip">X (Twitter)</span>
           <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
             <path d="M18.9 3H22l-6.8 7.8L23 21h-6.2l-4.9-6.4L6.3 21H3.2l7.2-8.3L1 3h6.4l4.4 5.8L18.9 3Zm-1.1 16.2h1.7L6.4 4.7H4.6l13.2 14.5Z" />
           </svg>
         </button>
-        <button type="button" className="auth-social-icon" aria-label="Continue with Google">
+        <button
+          type="button"
+          data-brand="google"
+          className="auth-social-icon"
+          aria-label="Continue with Google"
+        >
+          <span className="auth-social-tooltip">Google</span>
           <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
             <path d="M21.35 11.1h-9.17v2.92h5.47c-.24 1.41-1.64 4.13-5.47 4.13-3.29 0-5.98-2.72-5.98-6.08s2.69-6.08 5.98-6.08c1.87 0 3.13.8 3.85 1.49l2.62-2.52C16.98 3.39 14.8 2.4 12.18 2.4 6.99 2.4 2.8 6.59 2.8 11.78s4.19 9.38 9.38 9.38c5.41 0 9-3.8 9-9.16 0-.62-.07-1.09-.15-1.54Z" />
           </svg>
         </button>
-        <button type="button" className="auth-social-icon" aria-label="Continue with LinkedIn">
+        <button
+          type="button"
+          data-brand="linkedin"
+          className="auth-social-icon"
+          aria-label="Continue with LinkedIn"
+        >
+          <span className="auth-social-tooltip">LinkedIn</span>
           <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
             <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
           </svg>
@@ -332,12 +356,12 @@ export function SlidingAuthExperience({ initialMode }: SlidingAuthExperienceProp
               </button>
             </div>
             <Image
-              src="/images/auth/log.svg"
-              alt=""
-              width={420}
-              height={320}
+              src="/Gemini_Generated_Image_vh8nduvh8nduvh8n-removebg-preview.png"
+              alt="Sign in illustration"
+              width={520}
+              height={480}
               priority
-              className="auth-panel-image"
+              className="auth-panel-image auth-panel-float drop-shadow-[0_20px_36px_rgba(0,0,0,0.28)]"
             />
           </div>
 
@@ -357,12 +381,12 @@ export function SlidingAuthExperience({ initialMode }: SlidingAuthExperienceProp
               </button>
             </div>
             <Image
-              src="/images/auth/register.svg"
-              alt=""
-              width={420}
-              height={320}
+              src="/Gemini_Generated_Image_dmnwecdmnwecdmnw-removebg-preview.png"
+              alt="Sign up illustration"
+              width={520}
+              height={460}
               priority
-              className="auth-panel-image"
+              className="auth-panel-image auth-panel-float drop-shadow-[0_20px_36px_rgba(0,0,0,0.28)]"
             />
           </div>
         </div>
