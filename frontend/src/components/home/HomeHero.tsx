@@ -40,7 +40,6 @@ import {
 import { AnimatedText } from "@/components/motion/AnimatedText";
 import { CountUp } from "@/components/motion/CountUp";
 import Particles from "@/components/ui/particles";
-import { LiquidMetalBorder } from "@/components/ui/liquid-metal-button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -256,9 +255,7 @@ export function HomeHero() {
 
   return (
     <section ref={sectionRef} className="-mt-18 px-2 sm:-mt-21 sm:px-3">
-      <div className="relative rounded-[2rem] p-[2px] shadow-2xl">
-        <LiquidMetalBorder className="rounded-[2rem]" />
-
+      <div className="relative rounded-[2rem] bg-gradient-to-br from-emerald-300/60 via-gold/50 to-navy/80 p-[2px] shadow-2xl">
         <div
           ref={stageRef}
           onPointerMove={handleStageMove}
@@ -269,8 +266,8 @@ export function HomeHero() {
           }}
           className="relative z-[1] isolate flex min-h-[600px] flex-col overflow-hidden rounded-[calc(2rem-2px)] bg-navy sm:min-h-[660px] lg:min-h-[clamp(610px,calc(100svh-5.5rem),730px)]"
         >
-          {/* Interactive Particles WebGL background in light project colors */}
-          <div className="pointer-events-none absolute inset-0 -z-10">
+          {/* Interactive Particles WebGL background (desktop/tablet to stay within mobile WebGL context limits) */}
+          <div className="pointer-events-none absolute inset-0 -z-10 hidden md:block">
             <Particles
               particleColors={["#34d399", "#6ee7b7", "#d6a85f", "#f3d9a4", "#ffffff"]}
               particleCount={180}
