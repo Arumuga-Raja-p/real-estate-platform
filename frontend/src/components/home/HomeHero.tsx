@@ -263,7 +263,11 @@ export function HomeHero() {
           ref={stageRef}
           onPointerMove={handleStageMove}
           onPointerLeave={handleStageLeave}
-          className="relative z-[1] isolate flex min-h-[600px] flex-col overflow-hidden rounded-[calc(2rem-2px)] bg-gradient-to-br from-[#0e2644] via-navy to-[#0c4a46] sm:min-h-[660px] lg:min-h-[clamp(610px,calc(100svh-5.5rem),730px)]"
+          style={{
+            backgroundColor: "#0e2644",
+            backgroundImage: "linear-gradient(135deg, #0e2644 0%, #173b65 52%, #0c4a46 100%)",
+          }}
+          className="relative z-[1] isolate flex min-h-[600px] flex-col overflow-hidden rounded-[calc(2rem-2px)] bg-navy sm:min-h-[660px] lg:min-h-[clamp(610px,calc(100svh-5.5rem),730px)]"
         >
           {/* Interactive Particles WebGL background in light project colors */}
           <div className="pointer-events-none absolute inset-0 -z-10">
