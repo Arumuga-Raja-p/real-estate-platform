@@ -12,8 +12,9 @@ import inquiryRoutes from "./routes/inquiry.routes";
 import { errorHandler, notFoundHandler } from "./middlewares/error.middleware";
 
 const app = express();
+app.set("trust proxy", 1);
 
-app.use(cors({ origin: env.FRONTEND_URL, credentials: true }));
+app.use(cors({ origin: env.FRONTEND_URL.replace(/\/+$/, ""), credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
 
