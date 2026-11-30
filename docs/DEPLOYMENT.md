@@ -43,11 +43,8 @@ Verified both `.env.example` files list **exactly** the same keys as their real 
 - [ ] Register a real test account, create a property with an image, search for it, send an inquiry, view it on the dashboard, delete the test property — the same manual verification pattern used throughout every module, now against the live deployment.
 - [ ] Verify `/api-docs`, `/robots.txt`, and `/sitemap.xml` all resolve correctly against the production domain (their content depends on `NEXT_PUBLIC_SITE_URL`/`PORT` env values being correct).
 
-## Suggested hosting (not provisioned)
+## Production hosting & verified fixes
 
-- **Frontend**: Vercel (native Next.js support, including Partial Prerendering/Cache Components).
-- **Backend**: Render or Railway (simple Node/Express deployment with env var management).
-- **Database**: Neon (already the dev database — create a separate production branch/project rather than reusing the dev one).
-- **Images**: Cloudinary (already in use).
-
-None of these have been provisioned or deployed to as part of this assignment.
+- **Frontend (Vercel)**: Root Directory `frontend`, Install Command `pnpm install --no-frozen-lockfile`, Framework `Next.js`. `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_SITE_URL` must be added as **Config** variables (not Secret) without trailing slashes, followed by a redeploy. `MainLayout` wraps `usePathname()` inside `<Suspense>` so `cacheComponents` prerendering succeeds across all routes.
+- **Backend (Render Web Service)**: Root Directory `backend`, Build Command `pnpm install --no-frozen-lockfile --prod=false && pnpm run prisma:generate && pnpm run build`, Start Command `pnpm start`. `app.set("trust proxy", 1)` is enabled in `backend/src/app.ts` for `express-rate-limit` behind Render's proxy, and `FRONTEND_URL` is normalized to strip trailing slashes for CORS.
+- **Database & Images**: Neon PostgreSQL (`DATABASE_URL` pooled + `DIRECT_URL` direct) and Cloudinary.
